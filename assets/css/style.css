@@ -131,10 +131,27 @@ table.mult-grid td.diag { background: var(--soft); font-weight: 800; color: var(
 .lang-card .lc-name { font-size: 1.3rem; font-weight: 900; display: block; }
 .lang-card .lc-tag { color: var(--muted); font-size: 0.9rem; }
 
+/* Wave 4 — quick question, outcome box, speed banner, progress */
+.quick-box { margin: 22px 0 6px; }
+.quick-box .quick-h { margin-top: 0; }
+.outcome-box h2 { margin-top: 0; }
+.speed-banner { background: var(--soft); border: 2px solid var(--brand); border-radius: 12px; padding: 16px 18px; margin: 18px 0; max-width: 46em; }
+.speed-banner h2 { margin-top: 0; }
+.prog-count { font-size: 1.05rem; }
+.prog-days { font-weight: 700; color: var(--brand-dark); }
+.prog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin: 14px 0; }
+.prog-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px 10px; border: 2px solid var(--line); border-top: 6px solid var(--muted); border-radius: 12px; text-decoration: none; color: var(--ink); background: #fff; }
+.prog-tile.progressing { border-top-color: var(--brand); }
+.prog-tile.mastered { border-top-color: var(--ok); background: #E9F9F0; }
+.prog-tile .pt-num { font-size: 1.5rem; font-weight: 900; color: var(--brand-dark); line-height: 1; }
+.prog-tile.mastered .pt-num { color: var(--ok); }
+.prog-tile .pt-state { font-size: 0.8rem; font-weight: 700; text-align: center; }
+.prog-tile .pt-detail { font-size: 0.78rem; color: var(--muted); text-align: center; }
+
 /* print — charts and table cards print clean */
 @media print {
   .site-header, .site-footer, .ad-slot, .sisters, .fleet-dir, .btn, .btn-row,
-  .prev-next, .lang-nav, .no-print { display: none !important; }
+  .prev-next, .lang-nav, .no-print, .quick-box, .speed-banner { display: none !important; }
   body { font-size: 12pt; }
   .table-card, .quiz-box { border: none; }
   table.mult-grid { font-size: 0.72rem; }

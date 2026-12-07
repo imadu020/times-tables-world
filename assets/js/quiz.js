@@ -97,10 +97,14 @@
     streak.best = lsGet(LS_BEST);
     var state = null, timer = null, interval = null;
 
-    /* table pages link here as /practice/?t=7 — preselect drill on that table */
+    /* table pages link here as /practice/?t=7 — preselect drill on that table;
+       home links here as /practice/?mode=speed — preselect that mode */
     try {
-      var t = parseInt(new URLSearchParams(location.search).get("t") || "", 10);
+      var params = new URLSearchParams(location.search);
+      var t = parseInt(params.get("t") || "", 10);
       if (t >= 1 && t <= 20) { modeSel.value = "drill"; tableSel.value = String(t); }
+      var mparam = params.get("mode") || "";
+      if (["drill", "mixed", "speed", "reverse"].indexOf(mparam) >= 0) modeSel.value = mparam;
     } catch (e) {}
 
     function fmt(tpl, map) {
@@ -158,6 +162,7 @@
           if (timer.done) finish();
         }, 1000);
       }
+      if (typeof global.TTWMarkDay === "function") global.TTWMarkDay();
       renderStats(); next();
     }
     function submit() {
@@ -167,6 +172,12 @@
       if (input.value === "") return;
       state.answered += 1;
       if (ok) state.score += 1;
+      /* per-language progress (progress.js): drill credits its one table,
+         every other mode credits both factors of the question */
+      if (typeof global.TTWRecordAnswer === "function") {
+        var credit = state.mode === "drill" ? [state.opts.table] : [state.q.a, state.q.b];
+        global.TTWRecordAnswer(credit, ok);
+      }
       var r = streak.record(ok);
       if (r.best > lsGet(LS_BEST)) lsSet(LS_BEST, r.best);
       feedback.textContent = ok ? S.correct : fmt(S.wrong, { x: state.q.answer });
@@ -179,6 +190,10 @@
     checkBtn.addEventListener("click", submit);
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
     renderStats();
+    /* zero gate: a round is already running when the practice page opens —
+       the Start button becomes Restart */
+    startBtn.textContent = S.restart || S.start;
+    start();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

@@ -46,13 +46,40 @@
   <p class="lede">Todas as tabuadas de multiplicação do 1 ao 20, com um truque que faz cada uma grudar na memória, um jogo de prática com tempo e tabelas grátis para imprimir — em português, inglês, espanhol, indonésio e francês. Sem cadastro e sem baixar nada.</p>
   <div class="btn-row"><a class="btn" href="/pt/practice/">Começar a praticar →</a>
   <a class="btn ghost" href="/pt/chart/">Abrir a tabela para imprimir →</a></div>
+  <div class="quiz-box quick-box" id="quick-box">
+    <h2 class="quick-h">Experimente uma agora</h2>
+    <p class="small">Uma pergunta rápida — sem cadastro e sem botão de começar. Responda e depois abra a prática completa.</p>
+    <div class="q-text" id="qq-text"></div>
+    <div class="q-answer-row">
+      <input id="qq-input" type="number" inputmode="numeric" placeholder="Sua resposta" aria-label="Sua resposta">
+      <button class="btn" id="qq-check" type="button">Conferir</button>
+      <button class="btn ghost" id="qq-new" type="button">Nova pergunta</button>
+    </div>
+    <div class="q-feedback" id="qq-feedback" aria-live="polite"></div>
+    <p class="small" id="qq-score"></p>
+    <p><a href="/pt/practice/">Abrir a prática completa →</a></p>
+  </div>
+  <div class="note-box outcome-box">
+    <h2>Domine todas as tabuadas do 1 ao 20 — grátis</h2>
+    <p>Tabuadas completas, um truque de padrão para cada uma, quatro modos de prática e tabelas para imprimir. Totalmente grátis: sem cadastro, sem downloads e sem paywall.</p>
+    <p><strong>Um limite honesto:</strong> Seu progresso fica salvo apenas neste aparelho — troque de celular ou limpe o navegador e ele recomeça. As tabuadas param no 20 e, além das tabelas para imprimir, não há folhas de exercícios extras.</p>
+  </div>
+  <div class="speed-banner">
+    <h2>⏱ O desafio de 60 segundos</h2>
+    <p>Quantas você acerta em 60 segundos? O modo com tempo está esperando na página de prática, e sua melhor marca fica salva neste aparelho.</p>
+    <p><a class="btn" href="/pt/practice/?mode=speed">Começar o desafio de 60 segundos →</a></p>
+  </div>
 </section>
 <section id="tables">
   <h2>Escolha uma tabuada</h2>
   <p>Comece pelas mais fáceis — a do 2, a do 5 e a do 10 — e depois suba. Cada página de tabuada mostra a tabuada completa, o truque do padrão e um botão que leva você direto para praticar aquela tabuada.</p>
   <div class="table-grid"><a class="table-tile" href="/pt/table/1/"><span class="tt-num">1</span><span class="tt-name">Tabuada do 1</span></a><a class="table-tile" href="/pt/table/2/"><span class="tt-num">2</span><span class="tt-name">Tabuada do 2</span></a><a class="table-tile" href="/pt/table/3/"><span class="tt-num">3</span><span class="tt-name">Tabuada do 3</span></a><a class="table-tile" href="/pt/table/4/"><span class="tt-num">4</span><span class="tt-name">Tabuada do 4</span></a><a class="table-tile" href="/pt/table/5/"><span class="tt-num">5</span><span class="tt-name">Tabuada do 5</span></a><a class="table-tile" href="/pt/table/6/"><span class="tt-num">6</span><span class="tt-name">Tabuada do 6</span></a><a class="table-tile" href="/pt/table/7/"><span class="tt-num">7</span><span class="tt-name">Tabuada do 7</span></a><a class="table-tile" href="/pt/table/8/"><span class="tt-num">8</span><span class="tt-name">Tabuada do 8</span></a><a class="table-tile" href="/pt/table/9/"><span class="tt-num">9</span><span class="tt-name">Tabuada do 9</span></a><a class="table-tile" href="/pt/table/10/"><span class="tt-num">10</span><span class="tt-name">Tabuada do 10</span></a><a class="table-tile" href="/pt/table/11/"><span class="tt-num">11</span><span class="tt-name">Tabuada do 11</span></a><a class="table-tile" href="/pt/table/12/"><span class="tt-num">12</span><span class="tt-name">Tabuada do 12</span></a><a class="table-tile" href="/pt/table/13/"><span class="tt-num">13</span><span class="tt-name">Tabuada do 13</span></a><a class="table-tile" href="/pt/table/14/"><span class="tt-num">14</span><span class="tt-name">Tabuada do 14</span></a><a class="table-tile" href="/pt/table/15/"><span class="tt-num">15</span><span class="tt-name">Tabuada do 15</span></a><a class="table-tile" href="/pt/table/16/"><span class="tt-num">16</span><span class="tt-name">Tabuada do 16</span></a><a class="table-tile" href="/pt/table/17/"><span class="tt-num">17</span><span class="tt-name">Tabuada do 17</span></a><a class="table-tile" href="/pt/table/18/"><span class="tt-num">18</span><span class="tt-name">Tabuada do 18</span></a><a class="table-tile" href="/pt/table/19/"><span class="tt-num">19</span><span class="tt-name">Tabuada do 19</span></a><a class="table-tile" href="/pt/table/20/"><span class="tt-num">20</span><span class="tt-name">Tabuada do 20</span></a></div>
 </section>
+<div class="ad-slot" data-slot="home-after-tables"></div>
 <section>
+  <h2>Meu progresso</h2>
+  <div data-ttw-progress-summary></div>
+  <p><a href="/pt/practice/#progress">Ver meu progresso →</a></p>
   <h2>Pratique até ficar automático</h2>
   <p>Quatro jeitos de treinar: uma tabuada só, todas misturadas, o teste de velocidade de 60 segundos ou o modo ao contrário — nós damos o resultado e você descobre o número que falta. Sua melhor sequência fica salva neste aparelho.</p>
   <p><a class="btn" href="/pt/practice/">Começar a praticar →</a></p>
@@ -61,7 +88,11 @@
   <p><a class="btn ghost" href="/pt/chart/">Abrir a tabela para imprimir →</a></p>
   <h2>Perguntas de pais e professores</h2>
   <h3>Com que idade as crianças aprendem a tabuada?</h3><p>Na maioria das escolas, as crianças começam pelas tabuadas do 2, do 5 e do 10 por volta dos 6–7 anos, e espera-se que saibam todas até o 12×12 por volta dos 9–10 anos. O ano exato varia de país para país — o que nunca muda é a ordem que funciona: primeiro os padrões fáceis, por último as tabuadas do 7 e do 8.</p><h3>Em que ordem as tabuadas devem ser aprendidas?</h3><p>A ordem que a maioria dos professores usa: primeiro 1, 2, 5 e 10 (padrões puros), depois 3 e 4 (truques de dobrar), depois 6 e 9 (que têm padrões fortes próprios), depois 8, e por último a do 7 — a tabuada do 7 não tem padrão de atalho, por isso aqui ela é separada em 5 + 2 na página dela.</p><h3>Como ajudar meu filho a decorar a tabuada?</h3><p>Pouco e todo dia funciona melhor do que muito uma vez por semana: cinco minutos de prática por dia, a tabela impressa numa parede por onde ele passa sempre, e jogos em vez de decoreba sempre que possível. A página de prática deste site tem quatro modos de jogo — incluindo um teste de velocidade de 60 segundos que as crianças pedem para repetir.</p><h3>Posso mesmo imprimir as tabelas para a sala de aula, de graça?</h3><p>Sim. As tabelas pitagóricas e todas as tabuadas deste site são gratuitas para uso em casa e na sala de aula — imprima quantas precisar, sem cadastro e sem marca d'água.</p><h3>Por que tabuadas até o 20, se a escola para no 12?</h3><p>Escolas de vários países (e a maioria dos programas de cálculo mental e de testes de velocidade) vão além do 12. As tabuadas do 13 ao 20 aqui usam um único método honesto — separar o número em 10 + o restante — para que possam ser aprendidas, em vez de virarem mais 96 contas para decorar.</p>
-</section><div class="ad-slot" data-slot="page-bottom"></div>
+</section>
+<script>window.TT_STRINGS = {"mode_drill": "Uma tabuada só", "mode_mixed": "Tabuadas misturadas", "mode_speed": "Teste de velocidade — 60 segundos", "mode_reverse": "Ao contrário — descubra o número que falta", "choose_table": "Escolha a tabuada", "range_label": "Tabuadas até", "range_12": "12", "range_20": "20", "start": "Começar", "restart": "Recomeçar", "check": "Conferir", "your_answer": "Sua resposta", "score": "Pontos", "streak": "Sequência", "best": "Melhor sequência", "time": "Tempo", "answered": "Respondidas", "q_normal": "Quanto é {a} × {b}?", "q_reverse": "{a} × ? = {p}", "q_reverse_hint": "Qual é o número que falta?", "correct": "Certo!", "wrong": "Quase — a resposta é {x}.", "finished_title": "Acabou o tempo!", "finished_text": "Você acertou {n} em 60 segundos.", "play_again": "Jogar de novo", "best_speed": "Melhor marca no teste", "seconds": "s", "saved_note": "A melhor sequência e a melhor marca ficam salvas apenas neste aparelho."}; window.TT_QUICK_STRINGS = {"heading": "Experimente uma agora", "lede": "Uma pergunta rápida — sem cadastro e sem botão de começar. Responda e depois abra a prática completa.", "new_q": "Nova pergunta", "score_line": "Placar rápido: {c} / {a}", "full_practice": "Abrir a prática completa →"}; window.TT_PROGRESS_STRINGS = {"heading": "Meu progresso", "device_only": "Salvo apenas neste aparelho — sem conta e sem nada sair do seu navegador.", "mastered": "Dominada", "in_progress": "Em andamento", "not_started": "Ainda não começou", "count_line": "{m} de 20 tabuadas dominadas", "answered_line": "{a} respostas dadas · {c} certas", "per_table": "{c} certas de {a}", "day_streak": "Dias seguidos de prática: {d}", "best_day_streak": "Maior sequência de dias: {d}", "days_total": "Dias de prática no total: {d}", "reset": "Apagar meu progresso", "rule": "Uma tabuada conta como dominada após pelo menos 10 respostas certas com pelo menos 80% de acertos, contados pelo próprio sistema de prática.", "view_link": "Ver meu progresso →"};</script>
+<script src="/assets/js/quiz.js" defer></script>
+<script src="/assets/js/progress.js" defer></script>
+<script src="/assets/js/quick.js" defer></script><div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 <div class="wrap"><section class="sisters">
   <h2>Related sites</h2>

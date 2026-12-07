@@ -1,11 +1,20 @@
 /* Times Tables World — ad loader. Adsterra NOT yet wired (registration is in
-   the launch chain owed — see CHAIN_OWED.md). Standard fleet structure:
-   page-top = 728x90 banner, page-bottom = 300x250 + Native. NO popunder,
-   NO social bar. Empty slots remove themselves — nothing shows until real
-   keys are pasted. Family-safe categories only (children's education site). */
+   the launch chain owed — see CHAIN_OWED.md). Slot structures (Wave 4):
+   page-top = leader on every page; home-after-tables = in-content on home;
+   table-after-grid = after the table grid on table pages; practice-after =
+   BELOW the practice box (never inside or interrupting an active round);
+   chart-after = after the printable grids (kept out of the print area and
+   hidden by the print stylesheet); page-bottom = 300x250 + Native.
+   NO popunder, NO social bar. Empty slots remove themselves — nothing
+   shows until real keys are pasted. Family-safe categories only
+   (children's education site). */
 window.ADS_CONFIG = {
   slots: {
     "page-top": "",
+    "home-after-tables": "",
+    "table-after-grid": "",
+    "practice-after": "",
+    "chart-after": "",
     "page-bottom": ""
   }
 };

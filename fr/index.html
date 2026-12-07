@@ -46,13 +46,40 @@
   <p class="lede">Toutes les tables de multiplication de 1 à 20, avec une astuce qui rend chacune facile à retenir, un jeu d'entraînement chronométré et des tables gratuites à imprimer — en français, anglais, portugais, espagnol et indonésien. Sans inscription et sans téléchargement.</p>
   <div class="btn-row"><a class="btn" href="/fr/practice/">Commencer à s'entraîner →</a>
   <a class="btn ghost" href="/fr/chart/">Ouvrir la table à imprimer →</a></div>
+  <div class="quiz-box quick-box" id="quick-box">
+    <h2 class="quick-h">Essaie-en une tout de suite</h2>
+    <p class="small">Une question rapide — sans inscription et sans bouton de démarrage. Réponds-y, puis ouvre l'entraînement complet.</p>
+    <div class="q-text" id="qq-text"></div>
+    <div class="q-answer-row">
+      <input id="qq-input" type="number" inputmode="numeric" placeholder="Ta réponse" aria-label="Ta réponse">
+      <button class="btn" id="qq-check" type="button">Vérifier</button>
+      <button class="btn ghost" id="qq-new" type="button">Nouvelle question</button>
+    </div>
+    <div class="q-feedback" id="qq-feedback" aria-live="polite"></div>
+    <p class="small" id="qq-score"></p>
+    <p><a href="/fr/practice/">Ouvrir l'entraînement complet →</a></p>
+  </div>
+  <div class="note-box outcome-box">
+    <h2>Maîtrise toutes les tables de 1 à 20 — gratuitement</h2>
+    <p>Des tables complètes, une astuce de motif pour chacune, quatre modes d'entraînement et des tables à imprimer. Entièrement gratuit : sans inscription, sans téléchargement et sans paywall.</p>
+    <p><strong>Une limite honnête :</strong> Ta progression est gardée uniquement sur cet appareil — change de téléphone ou efface ton navigateur et elle repart de zéro. Les tables s'arrêtent à 20 et, au-delà des tables à imprimer, il n'y a pas de fiches supplémentaires.</p>
+  </div>
+  <div class="speed-banner">
+    <h2>⏱ Le défi de 60 secondes</h2>
+    <p>Combien de bonnes réponses en 60 secondes ? Le mode chronométré t'attend sur la page d'entraînement, et ton meilleur score est gardé sur cet appareil.</p>
+    <p><a class="btn" href="/fr/practice/?mode=speed">Lancer le défi de 60 secondes →</a></p>
+  </div>
 </section>
 <section id="tables">
   <h2>Choisis une table</h2>
   <p>Commence par les plus faciles — celles de 2, de 5 et de 10 — puis monte. Chaque page de table montre la table complète, l'astuce du motif et un bouton qui t'emmène directement t'entraîner sur cette table.</p>
   <div class="table-grid"><a class="table-tile" href="/fr/table/1/"><span class="tt-num">1</span><span class="tt-name">Table de 1</span></a><a class="table-tile" href="/fr/table/2/"><span class="tt-num">2</span><span class="tt-name">Table de 2</span></a><a class="table-tile" href="/fr/table/3/"><span class="tt-num">3</span><span class="tt-name">Table de 3</span></a><a class="table-tile" href="/fr/table/4/"><span class="tt-num">4</span><span class="tt-name">Table de 4</span></a><a class="table-tile" href="/fr/table/5/"><span class="tt-num">5</span><span class="tt-name">Table de 5</span></a><a class="table-tile" href="/fr/table/6/"><span class="tt-num">6</span><span class="tt-name">Table de 6</span></a><a class="table-tile" href="/fr/table/7/"><span class="tt-num">7</span><span class="tt-name">Table de 7</span></a><a class="table-tile" href="/fr/table/8/"><span class="tt-num">8</span><span class="tt-name">Table de 8</span></a><a class="table-tile" href="/fr/table/9/"><span class="tt-num">9</span><span class="tt-name">Table de 9</span></a><a class="table-tile" href="/fr/table/10/"><span class="tt-num">10</span><span class="tt-name">Table de 10</span></a><a class="table-tile" href="/fr/table/11/"><span class="tt-num">11</span><span class="tt-name">Table de 11</span></a><a class="table-tile" href="/fr/table/12/"><span class="tt-num">12</span><span class="tt-name">Table de 12</span></a><a class="table-tile" href="/fr/table/13/"><span class="tt-num">13</span><span class="tt-name">Table de 13</span></a><a class="table-tile" href="/fr/table/14/"><span class="tt-num">14</span><span class="tt-name">Table de 14</span></a><a class="table-tile" href="/fr/table/15/"><span class="tt-num">15</span><span class="tt-name">Table de 15</span></a><a class="table-tile" href="/fr/table/16/"><span class="tt-num">16</span><span class="tt-name">Table de 16</span></a><a class="table-tile" href="/fr/table/17/"><span class="tt-num">17</span><span class="tt-name">Table de 17</span></a><a class="table-tile" href="/fr/table/18/"><span class="tt-num">18</span><span class="tt-name">Table de 18</span></a><a class="table-tile" href="/fr/table/19/"><span class="tt-num">19</span><span class="tt-name">Table de 19</span></a><a class="table-tile" href="/fr/table/20/"><span class="tt-num">20</span><span class="tt-name">Table de 20</span></a></div>
 </section>
+<div class="ad-slot" data-slot="home-after-tables"></div>
 <section>
+  <h2>Ma progression</h2>
+  <div data-ttw-progress-summary></div>
+  <p><a href="/fr/practice/#progress">Voir ma progression →</a></p>
   <h2>Entraîne-toi jusqu'à ce que ce soit automatique</h2>
   <p>Quatre façons de t'entraîner : une seule table, toutes les tables mélangées, le test de vitesse de 60 secondes ou le mode à l'envers — nous donnons le résultat, tu trouves le nombre manquant. Ta meilleure série est gardée sur cet appareil.</p>
   <p><a class="btn" href="/fr/practice/">Commencer à s'entraîner →</a></p>
@@ -61,7 +88,11 @@
   <p><a class="btn ghost" href="/fr/chart/">Ouvrir la table à imprimer →</a></p>
   <h2>Questions des parents et des enseignants</h2>
   <h3>À quel âge les enfants apprennent-ils les tables de multiplication ?</h3><p>Dans la plupart des systèmes scolaires, les enfants commencent par les tables de 2, de 5 et de 10 vers 6–7 ans, et on attend d'eux qu'ils connaissent toutes les tables jusqu'à 12×12 vers 9–10 ans. L'année exacte varie selon les pays — ce qui ne varie jamais, c'est l'ordre qui fonctionne : les motifs faciles d'abord, les tables de 7 et de 8 en dernier.</p><h3>Dans quel ordre faut-il apprendre les tables ?</h3><p>L'ordre qu'utilisent la plupart des enseignants : d'abord 1, 2, 5 et 10 (des motifs purs), puis 3 et 4 (les astuces du double), puis 6 et 9 (qui ont leurs propres motifs forts), puis 8, et la table de 7 en dernier — elle n'a pas de motif raccourci, c'est pourquoi elle est ici séparée en 5 + 2 sur sa page.</p><h3>Comment aider mon enfant à mémoriser les tables ?</h3><p>Un peu chaque jour vaut mieux que beaucoup une fois par semaine : cinq minutes d'entraînement par jour, la table imprimée sur un mur devant lequel il passe souvent, et des jeux plutôt que du par-cœur chaque fois que c'est possible. La page d'entraînement de ce site propose quatre modes de jeu — dont un test de vitesse de 60 secondes que les enfants demandent vraiment à refaire.</p><h3>Puis-je vraiment imprimer les tables pour ma classe, gratuitement ?</h3><p>Oui. Les tables de Pythagore et toutes les tables de ce site sont gratuites pour un usage à la maison et en classe : imprime-en autant que nécessaire, sans inscription et sans filigrane.</p><h3>Pourquoi des tables jusqu'à 20, alors que l'école s'arrête à 12 ?</h3><p>Les écoles de plusieurs pays (et la plupart des programmes de calcul mental et de tests de vitesse) vont au-delà de 12. Les tables de 13 à 20 utilisent ici une seule méthode honnête — séparer le nombre en 10 + le reste — pour pouvoir être apprises au lieu d'être 96 faits de plus à mémoriser.</p>
-</section><div class="ad-slot" data-slot="page-bottom"></div>
+</section>
+<script>window.TT_STRINGS = {"mode_drill": "Une seule table", "mode_mixed": "Tables mélangées", "mode_speed": "Test de vitesse — 60 secondes", "mode_reverse": "À l'envers — trouve le nombre manquant", "choose_table": "Choisis une table", "range_label": "Tables jusqu'à", "range_12": "12", "range_20": "20", "start": "Commencer", "restart": "Recommencer", "check": "Vérifier", "your_answer": "Ta réponse", "score": "Score", "streak": "Série", "best": "Meilleure série", "time": "Temps", "answered": "Réponses", "q_normal": "Combien font {a} × {b} ?", "q_reverse": "{a} × ? = {p}", "q_reverse_hint": "Quel nombre manque ?", "correct": "Bonne réponse !", "wrong": "Pas tout à fait — la réponse est {x}.", "finished_title": "Temps écoulé !", "finished_text": "Tu as {n} bonnes réponses en 60 secondes.", "play_again": "Rejouer", "best_speed": "Meilleur score de vitesse", "seconds": " s", "saved_note": "La meilleure série et le meilleur score de vitesse sont gardés sur cet appareil uniquement."}; window.TT_QUICK_STRINGS = {"heading": "Essaie-en une tout de suite", "lede": "Une question rapide — sans inscription et sans bouton de démarrage. Réponds-y, puis ouvre l'entraînement complet.", "new_q": "Nouvelle question", "score_line": "Score rapide : {c} / {a}", "full_practice": "Ouvrir l'entraînement complet →"}; window.TT_PROGRESS_STRINGS = {"heading": "Ma progression", "device_only": "Gardée sur cet appareil uniquement — sans compte, et rien ne quitte ton navigateur.", "mastered": "Maîtrisée", "in_progress": "En cours", "not_started": "Pas encore commencée", "count_line": "{m} tables maîtrisées sur 20", "answered_line": "{a} réponses données · {c} bonnes", "per_table": "{c} bonnes sur {a}", "day_streak": "Série de jours : {d}", "best_day_streak": "Plus longue série de jours : {d}", "days_total": "Jours d'entraînement au total : {d}", "reset": "Effacer ma progression", "rule": "Une table compte comme maîtrisée après au moins 10 bonnes réponses avec au moins 80 % de réussite, comptés par le moteur d'entraînement lui-même.", "view_link": "Voir ma progression →"};</script>
+<script src="/assets/js/quiz.js" defer></script>
+<script src="/assets/js/progress.js" defer></script>
+<script src="/assets/js/quick.js" defer></script><div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 <div class="wrap"><section class="sisters">
   <h2>Related sites</h2>

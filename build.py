@@ -6,7 +6,7 @@ BASE assumes the Pages project name "times-tables-world" — confirm at
 Pages creation (see CHAIN_OWED.md)."""
 import json, os, re
 
-from data_i18n import LANGS, STR, ENGINE, HOME_FAQS, ABOUT, PRIVACY, trick
+from data_i18n import LANGS, STR, ENGINE, HOME_FAQS, ABOUT, PRIVACY, trick, PROGRESS, QUICK, HOME_EXTRA
 
 BASE = "https://times-tables-world.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -226,6 +226,10 @@ def page(lang, title, desc, route, body, ld_extra=""):
 # ------------------------------------------------------------ home
 def home_page(lang):
     S = STR[lang]
+    E = ENGINE[lang]
+    Q = QUICK[lang]
+    X = HOME_EXTRA[lang]
+    P = PROGRESS[lang]
     tiles = "".join(
         f'<a class="table-tile" href="/{lang}/table/{n}/"><span class="tt-num">{n}</span>'
         f'<span class="tt-name">{S["table_name"].format(n=n)}</span></a>' for n in TABLES)
@@ -237,13 +241,40 @@ def home_page(lang):
   <p class="lede">{S['hero_lede']}</p>
   <div class="btn-row"><a class="btn" href="/{lang}/practice/">{S['practice_cta']}</a>
   <a class="btn ghost" href="/{lang}/chart/">{S['chart_cta']}</a></div>
+  <div class="quiz-box quick-box" id="quick-box">
+    <h2 class="quick-h">{Q['heading']}</h2>
+    <p class="small">{Q['lede']}</p>
+    <div class="q-text" id="qq-text"></div>
+    <div class="q-answer-row">
+      <input id="qq-input" type="number" inputmode="numeric" placeholder="{E['your_answer']}" aria-label="{E['your_answer']}">
+      <button class="btn" id="qq-check" type="button">{E['check']}</button>
+      <button class="btn ghost" id="qq-new" type="button">{Q['new_q']}</button>
+    </div>
+    <div class="q-feedback" id="qq-feedback" aria-live="polite"></div>
+    <p class="small" id="qq-score"></p>
+    <p><a href="/{lang}/practice/">{Q['full_practice']}</a></p>
+  </div>
+  <div class="note-box outcome-box">
+    <h2>{X['outcome_h']}</h2>
+    <p>{X['outcome_p']}</p>
+    <p><strong>{X['limit_label']}</strong> {X['limit_p']}</p>
+  </div>
+  <div class="speed-banner">
+    <h2>⏱ {X['speed_h']}</h2>
+    <p>{X['speed_p']}</p>
+    <p><a class="btn" href="/{lang}/practice/?mode=speed">{X['speed_cta']}</a></p>
+  </div>
 </section>
 <section id="tables">
   <h2>{S['tables_heading']}</h2>
   <p>{S['tables_lede']}</p>
   <div class="table-grid">{tiles}</div>
 </section>
+<div class="ad-slot" data-slot="home-after-tables"></div>
 <section>
+  <h2>{P['heading']}</h2>
+  <div data-ttw-progress-summary></div>
+  <p><a href="/{lang}/practice/#progress">{P['view_link']}</a></p>
   <h2>{S['practice_heading']}</h2>
   <p>{S['practice_lede']}</p>
   <p><a class="btn" href="/{lang}/practice/">{S['practice_cta']}</a></p>
@@ -252,7 +283,11 @@ def home_page(lang):
   <p><a class="btn ghost" href="/{lang}/chart/">{S['chart_cta']}</a></p>
   <h2>{S['faq_heading']}</h2>
   {faq_html}
-</section>"""
+</section>
+<script>window.TT_STRINGS = {json.dumps(E, ensure_ascii=False)}; window.TT_QUICK_STRINGS = {json.dumps(Q, ensure_ascii=False)}; window.TT_PROGRESS_STRINGS = {json.dumps(P, ensure_ascii=False)};</script>
+<script src="/assets/js/quiz.js" defer></script>
+<script src="/assets/js/progress.js" defer></script>
+<script src="/assets/js/quick.js" defer></script>"""
     title = strip_tags(S["hero_h1"]).replace("—", "—") + f" | {BRAND}"
     return page(lang, title, S["meta_home"], "", body, faq_ld(faqs))
 
@@ -287,6 +322,7 @@ def table_page(lang, n):
 </section>
 <section>
   <div class="table-card"><table>{rows}</table></div>
+  <div class="ad-slot" data-slot="table-after-grid"></div>
   <div class="trick-box"><h2>💡 {S['trick_heading'].format(n=n)}</h2><p>{t}</p></div>
   <div class="btn-row">
     <a class="btn" href="/{lang}/practice/?t={n}">{S['practice_this'].format(n=n)}</a>
@@ -356,7 +392,12 @@ def practice_page(lang):
   <p class="small">{E['saved_note']}</p>
 </div>
 </section>
-<script>window.TT_STRINGS = {strings_js};</script>
+<div class="ad-slot" data-slot="practice-after"></div>
+<section id="progress">
+  <div data-ttw-progress></div>
+</section>
+<script>window.TT_STRINGS = {strings_js}; window.TT_PROGRESS_STRINGS = {json.dumps(PROGRESS[lang], ensure_ascii=False)};</script>
+<script src="/assets/js/progress.js" defer></script>
 <script src="/assets/js/quiz.js" defer></script>"""
     return page(lang, f"{strip_tags(S['practice_h1'])} | {BRAND}", S["meta_practice"], "practice/", body)
 
@@ -384,7 +425,8 @@ def chart_page(lang):
   {grid_html(12)}
   <h2>{S['grid20']}</h2>
   {grid_html(20)}
-</section>"""
+</section>
+<div class="ad-slot no-print" data-slot="chart-after"></div>"""
     return page(lang, f"{S['grid12']} & {S['grid20']} | {BRAND}", S["meta_chart"], "chart/", body)
 
 
