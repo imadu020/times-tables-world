@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://times-tables-world.pages.dev/sitemap.xml
