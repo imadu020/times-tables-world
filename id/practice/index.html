@@ -20,6 +20,9 @@
 <meta name="twitter:description" content="Berlatih tabel perkalian: latihan satu tabel, mode campuran, tes kecepatan 60 detik, dan mode terbalik. Gratis, di perambanmu, dalam 5 bahasa.">
 <meta name="twitter:image" content="https://times-tables-world.pages.dev/assets/og.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="alternate" hreflang="en" href="https://times-tables-world.pages.dev/en/practice/">
 <link rel="alternate" hreflang="pt-BR" href="https://times-tables-world.pages.dev/pt/practice/">
@@ -41,9 +44,12 @@
 <main class="wrap">
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
 
-<section class="hero">
+<section class="band page-band">
+  <div class="band-in">
+  <p class="eyebrow">Latihan</p>
   <h1>Latihan perkalian — <span>empat cara berlatih</span></h1>
   <p class="lede">Pilih mode dan mulai. Jawaban diperiksa seketika, skor dan rentetanmu bertambah saat kamu bermain, dan rentetan terbaikmu tersimpan di perangkat ini — tanpa akun, dan tidak ada data yang keluar dari perambanmu.</p>
+  </div>
 </section>
 <section>
 <div class="quiz-box" id="quiz">
@@ -90,12 +96,44 @@
 </div>
 </section>
 <div class="ad-slot" data-slot="practice-after"></div>
+<section id="ladder">
+  <div data-ttw-ladder></div>
+</section>
+<section id="teacher">
+  <h2>Mode guru</h2>
+  <p class="lede">Untuk kelas: proyeksikan satu pertanyaan besar setiap kali dan lanjutkan saat kelas siap — atau cetak lembar sesi dan catat hasil kelas dengan tangan.</p>
+  <div class="quiz-box teacher-box">
+    <div class="q-controls">
+      <label><span>Tabel sampai</span>
+        <select id="t-range"><option value="12">12</option><option value="20">20</option></select>
+      </label>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="t-start" type="button">Mulai mode proyektor</button>
+      <button class="btn ghost" id="t-sheet" type="button">Cetak lembar sesi</button>
+    </div>
+    <p class="small">Tombol: Spasi atau → pertanyaan berikutnya · A tampilkan jawaban · Esc keluar.</p>
+    <p class="small">Tidak ada data siswa yang dikumpulkan atau disimpan — pertanyaan tampil di layar dan hasilnya tercatat di kertas.</p>
+  </div>
+</section>
+<div class="projector" id="projector" hidden>
+  <div class="pj-count" id="pj-count"></div>
+  <div class="pj-text" id="pj-text"></div>
+  <div class="pj-answer" id="pj-answer"></div>
+  <div class="pj-controls">
+    <button class="btn ghost" id="pj-show" type="button">Tampilkan jawaban</button>
+    <button class="btn" id="pj-next" type="button">Pertanyaan berikutnya →</button>
+    <button class="btn ghost" id="pj-exit" type="button">Keluar</button>
+  </div>
+</div>
 <section id="progress">
   <div data-ttw-progress></div>
 </section>
-<script>window.TT_STRINGS = {"mode_drill": "Latihan satu tabel", "mode_mixed": "Campuran", "mode_speed": "Tes kecepatan — 60 detik", "mode_reverse": "Terbalik — cari angka yang hilang", "choose_table": "Pilih tabel", "range_label": "Tabel sampai", "range_12": "12", "range_20": "20", "start": "Mulai", "restart": "Ulangi", "check": "Periksa", "your_answer": "Jawabanmu", "score": "Skor", "streak": "Rentetan", "best": "Rentetan terbaik", "time": "Waktu", "answered": "Terjawab", "q_normal": "Berapa {a} × {b}?", "q_reverse": "{a} × ? = {p}", "q_reverse_hint": "Angka berapa yang hilang?", "correct": "Benar!", "wrong": "Hampir — jawabannya adalah {x}.", "finished_title": "Waktu habis!", "finished_text": "Kamu menjawab benar {n} dalam 60 detik.", "play_again": "Main lagi", "best_speed": "Skor kecepatan terbaik", "seconds": " dtk", "saved_note": "Rentetan terbaik dan skor kecepatan terbaik hanya tersimpan di perangkat ini."}; window.TT_PROGRESS_STRINGS = {"heading": "Kemajuanku", "device_only": "Hanya tersimpan di perangkat ini — tanpa akun, dan tidak ada data yang keluar dari perambanmu.", "mastered": "Dikuasai", "in_progress": "Sedang berjalan", "not_started": "Belum dimulai", "count_line": "{m} dari 20 tabel dikuasai", "answered_line": "{a} jawaban diberikan · {c} benar", "per_table": "{c} benar dari {a}", "day_streak": "Rentetan hari: {d}", "best_day_streak": "Rentetan hari terpanjang: {d}", "days_total": "Total hari latihan: {d}", "reset": "Hapus kemajuanku", "rule": "Sebuah tabel dihitung dikuasai setelah minimal 10 jawaban benar dengan ketepatan minimal 80%, dihitung oleh mesin latihan itu sendiri.", "view_link": "Lihat kemajuanku →"};</script>
+<script>window.TT_STRINGS = {"mode_drill": "Latihan satu tabel", "mode_mixed": "Campuran", "mode_speed": "Tes kecepatan — 60 detik", "mode_reverse": "Terbalik — cari angka yang hilang", "choose_table": "Pilih tabel", "range_label": "Tabel sampai", "range_12": "12", "range_20": "20", "start": "Mulai", "restart": "Ulangi", "check": "Periksa", "your_answer": "Jawabanmu", "score": "Skor", "streak": "Rentetan", "best": "Rentetan terbaik", "time": "Waktu", "answered": "Terjawab", "q_normal": "Berapa {a} × {b}?", "q_reverse": "{a} × ? = {p}", "q_reverse_hint": "Angka berapa yang hilang?", "correct": "Benar!", "wrong": "Hampir — jawabannya adalah {x}.", "finished_title": "Waktu habis!", "finished_text": "Kamu menjawab benar {n} dalam 60 detik.", "play_again": "Main lagi", "best_speed": "Skor kecepatan terbaik", "seconds": " dtk", "saved_note": "Rentetan terbaik dan skor kecepatan terbaik hanya tersimpan di perangkat ini."}; window.TT_PROGRESS_STRINGS = {"heading": "Kemajuanku", "device_only": "Hanya tersimpan di perangkat ini — tanpa akun, dan tidak ada data yang keluar dari perambanmu.", "mastered": "Dikuasai", "in_progress": "Sedang berjalan", "not_started": "Belum dimulai", "count_line": "{m} dari 20 tabel dikuasai", "answered_line": "{a} jawaban diberikan · {c} benar", "per_table": "{c} benar dari {a}", "day_streak": "Rentetan hari: {d}", "best_day_streak": "Rentetan hari terpanjang: {d}", "days_total": "Total hari latihan: {d}", "reset": "Hapus kemajuanku", "rule": "Sebuah tabel dihitung dikuasai setelah minimal 10 jawaban benar dengan ketepatan minimal 80%, dihitung oleh mesin latihan itu sendiri.", "view_link": "Lihat kemajuanku →", "print_report": "Cetak laporan untuk orang tua", "report_title": "Laporan kemajuan — Times Tables World"}; window.TT_LADDER_STRINGS = {"heading": "Tangga belajarmu", "lede": "Latihanmu membawamu naik tangga: kuasai semua tabel dalam satu anak tangga (minimal 10 jawaban benar dengan ketepatan minimal 80%) untuk membuka anak tangga berikutnya. Jika ketepatanmu pada sebuah tabel turun di bawah 80%, tangga akan mengembalikannya sebagai tabel berikutmu.", "next_table": "Tabel berikutnya untukmu: {n}", "next_range": "Anak tangga berikutnya: tabel {lo}–{hi}", "start_path": "Baru di sini? Mulailah dengan tabel 1–5 — itulah jalur awal. Tanggamu dibangun dari jawabanmu sendiri selama kamu berlatih.", "all_done": "Kamu telah menguasai semua 20 tabel — seluruh tangga selesai. Pertahankan rentetan harimu!", "range_name": "Tabel {lo}–{hi}", "mastered": "Dikuasai", "locked": "Terkunci", "current": "Kamu di sini", "practise": "Latih tabel {n} →"}; window.TT_TEACHER_STRINGS = {"heading": "Mode guru", "lede": "Untuk kelas: proyeksikan satu pertanyaan besar setiap kali dan lanjutkan saat kelas siap — atau cetak lembar sesi dan catat hasil kelas dengan tangan.", "start": "Mulai mode proyektor", "next": "Pertanyaan berikutnya →", "show_answer": "Tampilkan jawaban", "exit": "Keluar", "sheet_btn": "Cetak lembar sesi", "sheet_title": "Lembar sesi tabel perkalian", "sheet_class": "Kelas:", "sheet_date": "Tanggal:", "sheet_q": "Pertanyaan", "sheet_answer": "Jawaban", "sheet_result": "Hasil kelas (✓ / ✗)", "sheet_tally": "Total jawaban benar kelas: ____ / {n}", "no_data": "Tidak ada data siswa yang dikumpulkan atau disimpan — pertanyaan tampil di layar dan hasilnya tercatat di kertas.", "hint": "Tombol: Spasi atau → pertanyaan berikutnya · A tampilkan jawaban · Esc keluar.", "q_count": "Pertanyaan {i}"};</script>
 <script src="/assets/js/progress.js" defer></script>
-<script src="/assets/js/quiz.js" defer></script><div class="ad-slot" data-slot="page-bottom"></div>
+<script src="/assets/js/quiz.js" defer></script>
+<script src="/assets/js/ladder.js" defer></script>
+<script src="/assets/js/teacher.js" defer></script><div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 <div class="wrap"><section class="sisters">
   <h2>Related sites</h2>

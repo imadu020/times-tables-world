@@ -68,11 +68,28 @@
     return p;
   }
 
+  /* Parent report data: every value is read straight from the progress
+     store — nothing is recomputed differently or invented. */
+  function reportData(p) {
+    var t = totals(p);
+    var perTable = TABLES.map(function (n) {
+      var e = p.tables[n] || { answered: 0, correct: 0 };
+      return { n: n, answered: e.answered, correct: e.correct, mastered: isMastered(e) };
+    });
+    return {
+      perTable: perTable,
+      masteredList: perTable.filter(function (r) { return r.mastered; }).map(function (r) { return r.n; }),
+      masteredCount: masteredCount(p),
+      answered: t.answered, correct: t.correct,
+      dayStreak: p.dayStreak, bestDayStreak: p.bestDayStreak, daysTotal: p.daysTotal
+    };
+  }
+
   var api = {
     TABLES: TABLES, MIN_CORRECT: MIN_CORRECT, MIN_ACCURACY: MIN_ACCURACY,
     emptyProgress: emptyProgress, isMastered: isMastered,
     masteredCount: masteredCount, totals: totals,
-    markDay: markDay, recordAnswer: recordAnswer
+    markDay: markDay, recordAnswer: recordAnswer, reportData: reportData
   };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   global.TTProgress = api;
@@ -113,6 +130,48 @@
     return p;
   };
   global.TTWMarkDay = function () { var p = load(); markDay(p, today()); save(p); renderAll(); };
+  /* Read-only access to the store for sibling modules (ladder.js). */
+  global.TTWLoadProgress = load;
+
+  /* Print exactly one block: clone it to a body-level node, hide everything
+     else via the ttw-printing print rules, restore on afterprint. */
+  function printHTML(html) {
+    var old = document.getElementById("ttw-print-clone");
+    if (old) old.remove();
+    var div = document.createElement("div");
+    div.id = "ttw-print-clone";
+    div.innerHTML = html;
+    document.body.appendChild(div);
+    document.body.classList.add("ttw-printing");
+    function cleanup() {
+      div.remove();
+      document.body.classList.remove("ttw-printing");
+      window.removeEventListener("afterprint", cleanup);
+    }
+    window.addEventListener("afterprint", cleanup);
+    window.print();
+  }
+  global.TTWPrintHTML = printHTML;
+
+  function buildReportHTML(p) {
+    var d = reportData(p);
+    var rows = d.perTable.map(function (r) {
+      var state = r.mastered ? S.mastered : (r.answered > 0 ? S.in_progress : S.not_started);
+      return "<tr><td>" + r.n + "</td><td>" + esc(state) + "</td><td>" +
+        esc(fmt(S.per_table, { c: r.correct, a: r.answered })) + "</td></tr>";
+    }).join("");
+    var date = "";
+    try { date = new Date().toLocaleDateString(); } catch (e) {}
+    return "<h1>" + esc(S.report_title) + "</h1>" +
+      (date ? '<p class="small">' + esc(date) + "</p>" : "") +
+      '<p class="prog-count"><strong>' + esc(fmt(S.count_line, { m: d.masteredCount })) + "</strong> · " +
+      esc(fmt(S.answered_line, { a: d.answered, c: d.correct })) + "</p>" +
+      '<p class="prog-days">' + esc(fmt(S.day_streak, { d: d.dayStreak })) + " · " +
+      esc(fmt(S.best_day_streak, { d: d.bestDayStreak })) + " · " +
+      esc(fmt(S.days_total, { d: d.daysTotal })) + "</p>" +
+      '<table class="report-table"><tbody>' + rows + "</tbody></table>" +
+      '<p class="small">' + esc(S.rule) + " " + esc(S.device_only) + "</p>";
+  }
 
   function fmt(tpl, map) {
     return String(tpl || "").replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; });
@@ -146,12 +205,16 @@
       esc(fmt(S.days_total, { d: p.daysTotal })) + "</p>" +
       '<div class="prog-grid">' + tiles + "</div>" +
       '<p class="small">' + esc(S.rule) + " " + esc(S.device_only) + "</p>" +
-      '<button class="btn ghost" type="button" data-ttw-reset>' + esc(S.reset) + "</button>";
+      '<div class="btn-row">' +
+      '<button class="btn" type="button" data-ttw-report>' + esc(S.print_report) + "</button>" +
+      '<button class="btn ghost" type="button" data-ttw-reset>' + esc(S.reset) + "</button></div>";
     var btn = el.querySelector("[data-ttw-reset]");
     if (btn) btn.addEventListener("click", function () {
       try { localStorage.removeItem(key()); } catch (e) {}
       renderAll();
     });
+    var rbtn = el.querySelector("[data-ttw-report]");
+    if (rbtn) rbtn.addEventListener("click", function () { printHTML(buildReportHTML(load())); });
   }
 
   function renderAll() {

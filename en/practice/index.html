@@ -20,6 +20,9 @@
 <meta name="twitter:description" content="Practise the times tables: drill one table, mixed mode, a 60-second speed test and reverse mode. Free, in your browser, in 5 languages.">
 <meta name="twitter:image" content="https://times-tables-world.pages.dev/assets/og.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="alternate" hreflang="en" href="https://times-tables-world.pages.dev/en/practice/">
 <link rel="alternate" hreflang="pt-BR" href="https://times-tables-world.pages.dev/pt/practice/">
@@ -41,9 +44,12 @@
 <main class="wrap">
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
 
-<section class="hero">
+<section class="band page-band">
+  <div class="band-in">
+  <p class="eyebrow">Practice</p>
   <h1>Times table practice — <span>four ways to train</span></h1>
   <p class="lede">Pick a mode and start. Answers are checked instantly, your score and streak grow as you go, and your best streak is saved on this device — no account, nothing leaves your browser.</p>
+  </div>
 </section>
 <section>
 <div class="quiz-box" id="quiz">
@@ -90,12 +96,44 @@
 </div>
 </section>
 <div class="ad-slot" data-slot="practice-after"></div>
+<section id="ladder">
+  <div data-ttw-ladder></div>
+</section>
+<section id="teacher">
+  <h2>Teacher mode</h2>
+  <p class="lede">For the classroom: project one big question at a time and move on when the class is ready — or print a session sheet and record the class's results by hand.</p>
+  <div class="quiz-box teacher-box">
+    <div class="q-controls">
+      <label><span>Tables up to</span>
+        <select id="t-range"><option value="12">12</option><option value="20">20</option></select>
+      </label>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="t-start" type="button">Start projector mode</button>
+      <button class="btn ghost" id="t-sheet" type="button">Print session sheet</button>
+    </div>
+    <p class="small">Keys: Space or → next question · A show answer · Esc exit.</p>
+    <p class="small">No student data is collected or stored — the questions live on the screen and the results live on paper.</p>
+  </div>
+</section>
+<div class="projector" id="projector" hidden>
+  <div class="pj-count" id="pj-count"></div>
+  <div class="pj-text" id="pj-text"></div>
+  <div class="pj-answer" id="pj-answer"></div>
+  <div class="pj-controls">
+    <button class="btn ghost" id="pj-show" type="button">Show answer</button>
+    <button class="btn" id="pj-next" type="button">Next question →</button>
+    <button class="btn ghost" id="pj-exit" type="button">Exit</button>
+  </div>
+</div>
 <section id="progress">
   <div data-ttw-progress></div>
 </section>
-<script>window.TT_STRINGS = {"mode_drill": "One table drill", "mode_mixed": "Mixed tables", "mode_speed": "Speed test — 60 seconds", "mode_reverse": "Reverse — find the missing number", "choose_table": "Choose a table", "range_label": "Tables up to", "range_12": "12", "range_20": "20", "start": "Start", "restart": "Restart", "check": "Check", "your_answer": "Your answer", "score": "Score", "streak": "Streak", "best": "Best streak", "time": "Time", "answered": "Answered", "q_normal": "What is {a} × {b}?", "q_reverse": "{a} × ? = {p}", "q_reverse_hint": "Which number is missing?", "correct": "Correct!", "wrong": "Not quite — the answer is {x}.", "finished_title": "Time's up!", "finished_text": "You answered {n} correctly in 60 seconds.", "play_again": "Play again", "best_speed": "Best speed score", "seconds": "s", "saved_note": "Best streak and best speed score are kept on this device only."}; window.TT_PROGRESS_STRINGS = {"heading": "My progress", "device_only": "Saved on this device only — no account, and nothing leaves your browser.", "mastered": "Mastered", "in_progress": "In progress", "not_started": "Not started yet", "count_line": "{m} of 20 tables mastered", "answered_line": "{a} answers given · {c} correct", "per_table": "{c} correct of {a}", "day_streak": "Day streak: {d}", "best_day_streak": "Longest day streak: {d}", "days_total": "Practice days in total: {d}", "reset": "Reset my progress", "rule": "A table counts as mastered after at least 10 correct answers with at least 80% accuracy, scored by the practice engine itself.", "view_link": "See my progress →"};</script>
+<script>window.TT_STRINGS = {"mode_drill": "One table drill", "mode_mixed": "Mixed tables", "mode_speed": "Speed test — 60 seconds", "mode_reverse": "Reverse — find the missing number", "choose_table": "Choose a table", "range_label": "Tables up to", "range_12": "12", "range_20": "20", "start": "Start", "restart": "Restart", "check": "Check", "your_answer": "Your answer", "score": "Score", "streak": "Streak", "best": "Best streak", "time": "Time", "answered": "Answered", "q_normal": "What is {a} × {b}?", "q_reverse": "{a} × ? = {p}", "q_reverse_hint": "Which number is missing?", "correct": "Correct!", "wrong": "Not quite — the answer is {x}.", "finished_title": "Time's up!", "finished_text": "You answered {n} correctly in 60 seconds.", "play_again": "Play again", "best_speed": "Best speed score", "seconds": "s", "saved_note": "Best streak and best speed score are kept on this device only."}; window.TT_PROGRESS_STRINGS = {"heading": "My progress", "device_only": "Saved on this device only — no account, and nothing leaves your browser.", "mastered": "Mastered", "in_progress": "In progress", "not_started": "Not started yet", "count_line": "{m} of 20 tables mastered", "answered_line": "{a} answers given · {c} correct", "per_table": "{c} correct of {a}", "day_streak": "Day streak: {d}", "best_day_streak": "Longest day streak: {d}", "days_total": "Practice days in total: {d}", "reset": "Reset my progress", "rule": "A table counts as mastered after at least 10 correct answers with at least 80% accuracy, scored by the practice engine itself.", "view_link": "See my progress →", "print_report": "Print parent report", "report_title": "Progress report — Times Tables World"}; window.TT_LADDER_STRINGS = {"heading": "Your learning ladder", "lede": "Your practice moves you up the ladder: master every table in a step (at least 10 correct answers with at least 80% accuracy) to unlock the next one. Slip below 80% on a table and the ladder brings it back as your next table.", "next_table": "Your next table: {n}", "next_range": "Next step: tables {lo}–{hi}", "start_path": "New here? Start with tables 1–5 — that is the starting path. Your ladder is built from your own answers as you practise.", "all_done": "You have mastered all 20 tables — the whole ladder is complete. Keep your day streak going!", "range_name": "Tables {lo}–{hi}", "mastered": "Mastered", "locked": "Locked", "current": "You are here", "practise": "Practise table {n} →"}; window.TT_TEACHER_STRINGS = {"heading": "Teacher mode", "lede": "For the classroom: project one big question at a time and move on when the class is ready — or print a session sheet and record the class's results by hand.", "start": "Start projector mode", "next": "Next question →", "show_answer": "Show answer", "exit": "Exit", "sheet_btn": "Print session sheet", "sheet_title": "Times tables session sheet", "sheet_class": "Class:", "sheet_date": "Date:", "sheet_q": "Question", "sheet_answer": "Answer", "sheet_result": "Class result (✓ / ✗)", "sheet_tally": "Total the class got right: ____ / {n}", "no_data": "No student data is collected or stored — the questions live on the screen and the results live on paper.", "hint": "Keys: Space or → next question · A show answer · Esc exit.", "q_count": "Question {i}"};</script>
 <script src="/assets/js/progress.js" defer></script>
-<script src="/assets/js/quiz.js" defer></script><div class="ad-slot" data-slot="page-bottom"></div>
+<script src="/assets/js/quiz.js" defer></script>
+<script src="/assets/js/ladder.js" defer></script>
+<script src="/assets/js/teacher.js" defer></script><div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 <div class="wrap"><section class="sisters">
   <h2>Related sites</h2>

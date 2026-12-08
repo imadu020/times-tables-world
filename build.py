@@ -6,7 +6,7 @@ BASE assumes the Pages project name "times-tables-world" — confirm at
 Pages creation (see CHAIN_OWED.md)."""
 import json, os, re
 
-from data_i18n import LANGS, STR, ENGINE, HOME_FAQS, ABOUT, PRIVACY, trick, PROGRESS, QUICK, HOME_EXTRA
+from data_i18n import LANGS, STR, ENGINE, HOME_FAQS, ABOUT, PRIVACY, trick, PROGRESS, QUICK, HOME_EXTRA, LADDER, TEACHER
 
 BASE = "https://times-tables-world.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -71,6 +71,9 @@ def head(lang, title, desc, route, ld_extra="", noindex=False):
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{BASE}/assets/og.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 {alt_links(route)}<script type="application/ld+json">{json.dumps(ld)}</script>
 {ld_extra}
@@ -275,6 +278,7 @@ def home_page(lang):
   <h2>{P['heading']}</h2>
   <div data-ttw-progress-summary></div>
   <p><a href="/{lang}/practice/#progress">{P['view_link']}</a></p>
+  <div data-ttw-ladder></div>
   <h2>{S['practice_heading']}</h2>
   <p>{S['practice_lede']}</p>
   <p><a class="btn" href="/{lang}/practice/">{S['practice_cta']}</a></p>
@@ -284,9 +288,10 @@ def home_page(lang):
   <h2>{S['faq_heading']}</h2>
   {faq_html}
 </section>
-<script>window.TT_STRINGS = {json.dumps(E, ensure_ascii=False)}; window.TT_QUICK_STRINGS = {json.dumps(Q, ensure_ascii=False)}; window.TT_PROGRESS_STRINGS = {json.dumps(P, ensure_ascii=False)};</script>
+<script>window.TT_STRINGS = {json.dumps(E, ensure_ascii=False)}; window.TT_QUICK_STRINGS = {json.dumps(Q, ensure_ascii=False)}; window.TT_PROGRESS_STRINGS = {json.dumps(P, ensure_ascii=False)}; window.TT_LADDER_STRINGS = {json.dumps(LADDER[lang], ensure_ascii=False)};</script>
 <script src="/assets/js/quiz.js" defer></script>
 <script src="/assets/js/progress.js" defer></script>
+<script src="/assets/js/ladder.js" defer></script>
 <script src="/assets/js/quick.js" defer></script>"""
     title = strip_tags(S["hero_h1"]).replace("—", "—") + f" | {BRAND}"
     return page(lang, title, S["meta_home"], "", body, faq_ld(faqs))
@@ -314,16 +319,22 @@ def table_page(lang, n):
     faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faqs)
     prev_link = f'<a href="/{lang}/table/{n - 1}/">{S["prev_label"]}</a>' if n > 1 else f'<a href="/{lang}/">{S["all_tables"]}</a>'
     next_link = f'<a href="/{lang}/table/{n + 1}/">{S["next_label"]}</a>' if n < 20 else f'<a href="/{lang}/chart/">{S["nav_chart"]} →</a>'
+    bulb_svg = ('<svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+                'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                '<path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.3 2.2h4.6c.2-.9.6-1.6 1.3-2.2A6 6 0 0 0 12 3z"/>'
+                '<path d="M9.5 21h5M10 17.5h4"/></svg>')
     body = f"""
-<section class="hero">
-  <p class="kicker">{S['nav_tables']}</p>
+<section class="band page-band">
+  <div class="band-in">
+  <p class="eyebrow">{S['nav_tables']}</p>
   <h1>{name}</h1>
   <p class="lede">{S['full_heading'].format(n=n)} — ×1 to ×12, then ×13 to ×20 for anyone who wants to go further.</p>
+  </div>
 </section>
 <section>
   <div class="table-card"><table>{rows}</table></div>
   <div class="ad-slot" data-slot="table-after-grid"></div>
-  <div class="trick-box"><h2>💡 {S['trick_heading'].format(n=n)}</h2><p>{t}</p></div>
+  <div class="trick-box"><h2>{bulb_svg} {S['trick_heading'].format(n=n)}</h2><p>{t}</p></div>
   <div class="btn-row">
     <a class="btn" href="/{lang}/practice/?t={n}">{S['practice_this'].format(n=n)}</a>
     <button class="btn ghost" onclick="window.print()">{S['print_btn']}</button>
@@ -341,12 +352,16 @@ def table_page(lang, n):
 def practice_page(lang):
     S = STR[lang]
     E = ENGINE[lang]
+    T = TEACHER[lang]
     table_opts = "".join(f'<option value="{n}">{S["table_name"].format(n=n)}</option>' for n in TABLES)
     strings_js = json.dumps(E, ensure_ascii=False)
     body = f"""
-<section class="hero">
+<section class="band page-band">
+  <div class="band-in">
+  <p class="eyebrow">{S['nav_practice']}</p>
   <h1>{S['practice_h1']}</h1>
   <p class="lede">{S['practice_intro']}</p>
+  </div>
 </section>
 <section>
 <div class="quiz-box" id="quiz">
@@ -393,12 +408,44 @@ def practice_page(lang):
 </div>
 </section>
 <div class="ad-slot" data-slot="practice-after"></div>
+<section id="ladder">
+  <div data-ttw-ladder></div>
+</section>
+<section id="teacher">
+  <h2>{T['heading']}</h2>
+  <p class="lede">{T['lede']}</p>
+  <div class="quiz-box teacher-box">
+    <div class="q-controls">
+      <label><span>{E['range_label']}</span>
+        <select id="t-range"><option value="12">{E['range_12']}</option><option value="20">{E['range_20']}</option></select>
+      </label>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="t-start" type="button">{T['start']}</button>
+      <button class="btn ghost" id="t-sheet" type="button">{T['sheet_btn']}</button>
+    </div>
+    <p class="small">{T['hint']}</p>
+    <p class="small">{T['no_data']}</p>
+  </div>
+</section>
+<div class="projector" id="projector" hidden>
+  <div class="pj-count" id="pj-count"></div>
+  <div class="pj-text" id="pj-text"></div>
+  <div class="pj-answer" id="pj-answer"></div>
+  <div class="pj-controls">
+    <button class="btn ghost" id="pj-show" type="button">{T['show_answer']}</button>
+    <button class="btn" id="pj-next" type="button">{T['next']}</button>
+    <button class="btn ghost" id="pj-exit" type="button">{T['exit']}</button>
+  </div>
+</div>
 <section id="progress">
   <div data-ttw-progress></div>
 </section>
-<script>window.TT_STRINGS = {strings_js}; window.TT_PROGRESS_STRINGS = {json.dumps(PROGRESS[lang], ensure_ascii=False)};</script>
+<script>window.TT_STRINGS = {strings_js}; window.TT_PROGRESS_STRINGS = {json.dumps(PROGRESS[lang], ensure_ascii=False)}; window.TT_LADDER_STRINGS = {json.dumps(LADDER[lang], ensure_ascii=False)}; window.TT_TEACHER_STRINGS = {json.dumps(T, ensure_ascii=False)};</script>
 <script src="/assets/js/progress.js" defer></script>
-<script src="/assets/js/quiz.js" defer></script>"""
+<script src="/assets/js/quiz.js" defer></script>
+<script src="/assets/js/ladder.js" defer></script>
+<script src="/assets/js/teacher.js" defer></script>"""
     return page(lang, f"{strip_tags(S['practice_h1'])} | {BRAND}", S["meta_practice"], "practice/", body)
 
 
@@ -415,10 +462,13 @@ def grid_html(n):
 def chart_page(lang):
     S = STR[lang]
     body = f"""
-<section class="hero">
+<section class="band page-band">
+  <div class="band-in">
+  <p class="eyebrow">{S['nav_chart']}</p>
   <h1>{S['chart_page_h1']}</h1>
   <p class="lede">{S['chart_page_lede']}</p>
   <div class="btn-row"><button class="btn" onclick="window.print()">{S['print_chart_btn']}</button></div>
+  </div>
 </section>
 <section>
   <h2>{S['grid12']}</h2>
@@ -435,8 +485,11 @@ def about_page(lang):
     S = STR[lang]
     paras = "".join(f"<p>{p}</p>" for p in ABOUT[lang])
     body = f"""
-<section class="hero">
+<section class="band page-band">
+  <div class="band-in">
+  <p class="eyebrow">{S['nav_about']}</p>
   <h1>{S['about_h1']}</h1>
+  </div>
 </section>
 <section>{paras}
 <p><a href="/{lang}/practice/">{S['practice_cta']}</a></p>
@@ -447,9 +500,11 @@ def about_page(lang):
 def privacy_page(lang):
     S = STR[lang]
     body = f"""
-<section class="hero">
-  <p class="kicker">{S['foot_links_privacy']}</p>
+<section class="band page-band">
+  <div class="band-in">
+  <p class="eyebrow">{S['foot_links_privacy']}</p>
   <h1>{S['foot_links_privacy']}</h1>
+  </div>
 </section>
 <section><p>{PRIVACY[lang]}</p></section>"""
     return page(lang, f"{S['foot_links_privacy']} | {BRAND}", S["meta_home"], "privacy/", body)
@@ -484,6 +539,9 @@ def root_page():
 <meta property="og:image" content="{BASE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 {alts}<script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
@@ -494,9 +552,14 @@ def root_page():
   </div>
 </header>
 <main class="wrap">
-<section class="hero">
-  <h1>Times Tables <span>World</span></h1>
+<section class="band hero-band">
+  <div class="band-in">
+  <p class="eyebrow eyebrow-light">{STR['en']['tagline']}</p>
+  <h1>Times Tables <span>World</span>.</h1>
   <p class="lede">Every multiplication table from 1 to 20 — the full table, the trick that makes it stick, a timed practice game and free printable charts. Choose your language:</p>
+  </div>
+</section>
+<section class="section">
   <div class="lang-cards">{cards}</div>
 </section>
 </main>
@@ -526,8 +589,8 @@ def build():
     PAGES["404.html"] = head("en", "Page not found | Times Tables World",
                              "That page does not exist.", "", noindex=True).replace(
         f'<link rel="canonical" href="{BASE}/en/">', "") + """
-<section class="hero"><h1>That page has <span>multiplied away</span></h1>
-<p class="lede">The page you asked for does not exist. Start again from <a href="/en/">the English home page</a> — or pick your language: <a href="/pt/">Português</a> · <a href="/es/">Español</a> · <a href="/id/">Bahasa Indonesia</a> · <a href="/fr/">Français</a>.</p></section>
+<section class="band page-band"><div class="band-in"><h1>That page has <span>multiplied away</span></h1>
+<p class="lede">The page you asked for does not exist. Start again from <a href="/en/">the English home page</a> — or pick your language: <a href="/pt/">Português</a> · <a href="/es/">Español</a> · <a href="/id/">Bahasa Indonesia</a> · <a href="/fr/">Français</a>.</p></div></section>
 """ + foot("en")
 
     for rel, html in PAGES.items():

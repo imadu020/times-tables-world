@@ -20,6 +20,9 @@
 <meta name="twitter:description" content="Pratique a tabuada: uma tabuada só, modo misturado, teste de velocidade de 60 segundos e modo ao contrário. Grátis, no navegador, em 5 idiomas.">
 <meta name="twitter:image" content="https://times-tables-world.pages.dev/assets/og.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="alternate" hreflang="en" href="https://times-tables-world.pages.dev/en/practice/">
 <link rel="alternate" hreflang="pt-BR" href="https://times-tables-world.pages.dev/pt/practice/">
@@ -41,9 +44,12 @@
 <main class="wrap">
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
 
-<section class="hero">
+<section class="band page-band">
+  <div class="band-in">
+  <p class="eyebrow">Praticar</p>
   <h1>Prática de tabuada — <span>quatro jeitos de treinar</span></h1>
   <p class="lede">Escolha um modo e comece. As respostas são conferidas na hora, seus pontos e sua sequência crescem conforme você joga, e sua melhor sequência fica salva neste aparelho — sem conta e sem nada sair do seu navegador.</p>
+  </div>
 </section>
 <section>
 <div class="quiz-box" id="quiz">
@@ -90,12 +96,44 @@
 </div>
 </section>
 <div class="ad-slot" data-slot="practice-after"></div>
+<section id="ladder">
+  <div data-ttw-ladder></div>
+</section>
+<section id="teacher">
+  <h2>Modo professor</h2>
+  <p class="lede">Para a sala de aula: projete uma pergunta grande de cada vez e avance quando a turma estiver pronta — ou imprima uma folha da sessão e registre os resultados da turma à mão.</p>
+  <div class="quiz-box teacher-box">
+    <div class="q-controls">
+      <label><span>Tabuadas até</span>
+        <select id="t-range"><option value="12">12</option><option value="20">20</option></select>
+      </label>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="t-start" type="button">Iniciar modo projetor</button>
+      <button class="btn ghost" id="t-sheet" type="button">Imprimir folha da sessão</button>
+    </div>
+    <p class="small">Teclas: Espaço ou → próxima pergunta · A mostrar resposta · Esc sair.</p>
+    <p class="small">Nenhum dado de aluno é coletado ou armazenado — as perguntas ficam na tela e os resultados ficam no papel.</p>
+  </div>
+</section>
+<div class="projector" id="projector" hidden>
+  <div class="pj-count" id="pj-count"></div>
+  <div class="pj-text" id="pj-text"></div>
+  <div class="pj-answer" id="pj-answer"></div>
+  <div class="pj-controls">
+    <button class="btn ghost" id="pj-show" type="button">Mostrar resposta</button>
+    <button class="btn" id="pj-next" type="button">Próxima pergunta →</button>
+    <button class="btn ghost" id="pj-exit" type="button">Sair</button>
+  </div>
+</div>
 <section id="progress">
   <div data-ttw-progress></div>
 </section>
-<script>window.TT_STRINGS = {"mode_drill": "Uma tabuada só", "mode_mixed": "Tabuadas misturadas", "mode_speed": "Teste de velocidade — 60 segundos", "mode_reverse": "Ao contrário — descubra o número que falta", "choose_table": "Escolha a tabuada", "range_label": "Tabuadas até", "range_12": "12", "range_20": "20", "start": "Começar", "restart": "Recomeçar", "check": "Conferir", "your_answer": "Sua resposta", "score": "Pontos", "streak": "Sequência", "best": "Melhor sequência", "time": "Tempo", "answered": "Respondidas", "q_normal": "Quanto é {a} × {b}?", "q_reverse": "{a} × ? = {p}", "q_reverse_hint": "Qual é o número que falta?", "correct": "Certo!", "wrong": "Quase — a resposta é {x}.", "finished_title": "Acabou o tempo!", "finished_text": "Você acertou {n} em 60 segundos.", "play_again": "Jogar de novo", "best_speed": "Melhor marca no teste", "seconds": "s", "saved_note": "A melhor sequência e a melhor marca ficam salvas apenas neste aparelho."}; window.TT_PROGRESS_STRINGS = {"heading": "Meu progresso", "device_only": "Salvo apenas neste aparelho — sem conta e sem nada sair do seu navegador.", "mastered": "Dominada", "in_progress": "Em andamento", "not_started": "Ainda não começou", "count_line": "{m} de 20 tabuadas dominadas", "answered_line": "{a} respostas dadas · {c} certas", "per_table": "{c} certas de {a}", "day_streak": "Dias seguidos de prática: {d}", "best_day_streak": "Maior sequência de dias: {d}", "days_total": "Dias de prática no total: {d}", "reset": "Apagar meu progresso", "rule": "Uma tabuada conta como dominada após pelo menos 10 respostas certas com pelo menos 80% de acertos, contados pelo próprio sistema de prática.", "view_link": "Ver meu progresso →"};</script>
+<script>window.TT_STRINGS = {"mode_drill": "Uma tabuada só", "mode_mixed": "Tabuadas misturadas", "mode_speed": "Teste de velocidade — 60 segundos", "mode_reverse": "Ao contrário — descubra o número que falta", "choose_table": "Escolha a tabuada", "range_label": "Tabuadas até", "range_12": "12", "range_20": "20", "start": "Começar", "restart": "Recomeçar", "check": "Conferir", "your_answer": "Sua resposta", "score": "Pontos", "streak": "Sequência", "best": "Melhor sequência", "time": "Tempo", "answered": "Respondidas", "q_normal": "Quanto é {a} × {b}?", "q_reverse": "{a} × ? = {p}", "q_reverse_hint": "Qual é o número que falta?", "correct": "Certo!", "wrong": "Quase — a resposta é {x}.", "finished_title": "Acabou o tempo!", "finished_text": "Você acertou {n} em 60 segundos.", "play_again": "Jogar de novo", "best_speed": "Melhor marca no teste", "seconds": "s", "saved_note": "A melhor sequência e a melhor marca ficam salvas apenas neste aparelho."}; window.TT_PROGRESS_STRINGS = {"heading": "Meu progresso", "device_only": "Salvo apenas neste aparelho — sem conta e sem nada sair do seu navegador.", "mastered": "Dominada", "in_progress": "Em andamento", "not_started": "Ainda não começou", "count_line": "{m} de 20 tabuadas dominadas", "answered_line": "{a} respostas dadas · {c} certas", "per_table": "{c} certas de {a}", "day_streak": "Dias seguidos de prática: {d}", "best_day_streak": "Maior sequência de dias: {d}", "days_total": "Dias de prática no total: {d}", "reset": "Apagar meu progresso", "rule": "Uma tabuada conta como dominada após pelo menos 10 respostas certas com pelo menos 80% de acertos, contados pelo próprio sistema de prática.", "view_link": "Ver meu progresso →", "print_report": "Imprimir relatório para os pais", "report_title": "Relatório de progresso — Times Tables World"}; window.TT_LADDER_STRINGS = {"heading": "Sua escada de aprendizagem", "lede": "Sua prática faz você subir a escada: domine todas as tabuadas de um degrau (pelo menos 10 respostas certas com pelo menos 80% de acertos) para desbloquear o próximo. Se cair abaixo de 80% em uma tabuada, a escada a traz de volta como sua próxima tabuada.", "next_table": "Sua próxima tabuada: {n}", "next_range": "Próximo degrau: tabuadas de {lo} a {hi}", "start_path": "Novo por aqui? Comece pelas tabuadas de 1 a 5 — esse é o caminho inicial. Sua escada é construída a partir das suas próprias respostas conforme você pratica.", "all_done": "Você dominou todas as 20 tabuadas — a escada inteira está completa. Mantenha sua sequência de dias!", "range_name": "Tabuadas de {lo} a {hi}", "mastered": "Dominado", "locked": "Bloqueado", "current": "Você está aqui", "practise": "Praticar a tabuada {n} →"}; window.TT_TEACHER_STRINGS = {"heading": "Modo professor", "lede": "Para a sala de aula: projete uma pergunta grande de cada vez e avance quando a turma estiver pronta — ou imprima uma folha da sessão e registre os resultados da turma à mão.", "start": "Iniciar modo projetor", "next": "Próxima pergunta →", "show_answer": "Mostrar resposta", "exit": "Sair", "sheet_btn": "Imprimir folha da sessão", "sheet_title": "Folha da sessão de tabuadas", "sheet_class": "Turma:", "sheet_date": "Data:", "sheet_q": "Pergunta", "sheet_answer": "Resposta", "sheet_result": "Resultado da turma (✓ / ✗)", "sheet_tally": "Total de acertos da turma: ____ / {n}", "no_data": "Nenhum dado de aluno é coletado ou armazenado — as perguntas ficam na tela e os resultados ficam no papel.", "hint": "Teclas: Espaço ou → próxima pergunta · A mostrar resposta · Esc sair.", "q_count": "Pergunta {i}"};</script>
 <script src="/assets/js/progress.js" defer></script>
-<script src="/assets/js/quiz.js" defer></script><div class="ad-slot" data-slot="page-bottom"></div>
+<script src="/assets/js/quiz.js" defer></script>
+<script src="/assets/js/ladder.js" defer></script>
+<script src="/assets/js/teacher.js" defer></script><div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 <div class="wrap"><section class="sisters">
   <h2>Related sites</h2>
