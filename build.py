@@ -6,7 +6,7 @@ BASE assumes the Pages project name "times-tables-world" — confirm at
 Pages creation (see CHAIN_OWED.md)."""
 import json, os, re
 
-from data_i18n import LANGS, STR, ENGINE, HOME_FAQS, ABOUT, PRIVACY, trick, PROGRESS, QUICK, HOME_EXTRA, LADDER, TEACHER
+from data_i18n import LANGS, STR, ENGINE, HOME_FAQS, ABOUT, PRIVACY, trick, PROGRESS, QUICK, HOME_EXTRA, HOME_BAND, LADDER, TEACHER
 
 BASE = "https://times-tables-world.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -70,7 +70,14 @@ def head(lang, title, desc, route, ld_extra="", noindex=False):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{BASE}/assets/og.png">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -81,7 +88,7 @@ def head(lang, title, desc, route, ld_extra="", noindex=False):
 <body>
 <header class="site-header">
   <div class="header-in wrap">
-    <a class="logo" href="/{lang}/"><span class="logo-mark">×</span>Times<span class="logo-accent">Tables</span>World</a>
+    <a class="logo" href="/{lang}/"><img class="logo-mark" src="/assets/logo.svg" alt="" width="34" height="34">Times<span class="logo-accent">Tables</span>World</a>
     <nav class="main-nav">{nav}</nav>
     {lang_nav(lang, route)}
   </div>
@@ -93,7 +100,7 @@ def head(lang, title, desc, route, ld_extra="", noindex=False):
 
 SISTERS = [
     ("Playpocket", "P", "#FF1744", "https://playpocket.pages.dev", "200 free browser games — no downloads, no sign-ups"),
-    ("CanDogsEat", "C", "#00E676", "https://candogseat.pages.dev", "Can dogs eat it? 300+ foods checked: safe, in moderation or toxic"),
+    ("CanDogsEat", "C", "#00E676", "https://can-dogs-eat.pages.dev", "Can dogs eat it? 300+ foods checked: safe, in moderation or toxic"),
     ("WebMint", "W", "#25FB8E", "https://webmintpk.pages.dev", "All our free websites in one hub"),
 ]
 
@@ -165,7 +172,7 @@ DIRECTORY = [('Study & Scholarships',
    ('Anime Watch-Order Wire', 'https://anime-watch-order-wire.pages.dev', 'Anime watch orders & filler skips'),
    ('Whirlpop', 'https://whirlpop.pages.dev', 'Spin wheel & name picker'),
    ('PartyMint', 'https://partymint.pages.dev', 'Multiplayer party games on phones'),
-   ('CanDogsEat', 'https://candogseat.pages.dev', 'Can dogs eat it? Food safety for dogs')]),
+   ('CanDogsEat', 'https://can-dogs-eat.pages.dev', 'Can dogs eat it? Food safety for dogs')]),
  ('Hub', [('WebMint', 'https://webmintpk.pages.dev', 'All our sites in one hub')])]
 
 
@@ -238,12 +245,23 @@ def home_page(lang):
         f'<span class="tt-name">{S["table_name"].format(n=n)}</span></a>' for n in TABLES)
     faqs = HOME_FAQS[lang]
     faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faqs)
+    B = HOME_BAND[lang]
+    clock_svg = ('<svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+                 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                 '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg>')
     body = f"""
-<section class="hero">
+<section class="band hero-band">
+  <div class="band-in">
+  <p class="eyebrow eyebrow-light">{S['tagline']}</p>
   <h1>{S['hero_h1']}</h1>
   <p class="lede">{S['hero_lede']}</p>
-  <div class="btn-row"><a class="btn" href="/{lang}/practice/">{S['practice_cta']}</a>
-  <a class="btn ghost" href="/{lang}/chart/">{S['chart_cta']}</a></div>
+  <div class="btn-row"><a class="btn btn-light" href="/{lang}/practice/">{S['practice_cta']}</a>
+  <a class="btn btn-outline-light" href="/{lang}/chart/">{S['chart_cta']}</a></div>
+  <div class="proof-row">
+    <div class="stat"><span class="stat-num">20</span><span class="stat-label">{B['stat_tables']}</span></div>
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">{B['stat_modes']}</span></div>
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">{B['stat_langs']}</span></div>
+  </div>
   <div class="quiz-box quick-box" id="quick-box">
     <h2 class="quick-h">{Q['heading']}</h2>
     <p class="small">{Q['lede']}</p>
@@ -257,28 +275,35 @@ def home_page(lang):
     <p class="small" id="qq-score"></p>
     <p><a href="/{lang}/practice/">{Q['full_practice']}</a></p>
   </div>
+  </div>
+</section>
+<section id="tables" class="home-tables">
+  <p class="eyebrow">{S['nav_tables']}</p>
+  <h2>{S['tables_heading']}</h2>
+  <p>{S['tables_lede']}</p>
+  <div class="table-grid">{tiles}</div>
+</section>
+<div class="ad-slot" data-slot="home-after-tables"></div>
+<section class="band band-tint">
+  <div class="band-in section">
   <div class="note-box outcome-box">
     <h2>{X['outcome_h']}</h2>
     <p>{X['outcome_p']}</p>
     <p><strong>{X['limit_label']}</strong> {X['limit_p']}</p>
   </div>
   <div class="speed-banner">
-    <h2>⏱ {X['speed_h']}</h2>
+    <h2>{clock_svg} {X['speed_h']}</h2>
     <p>{X['speed_p']}</p>
     <p><a class="btn" href="/{lang}/practice/?mode=speed">{X['speed_cta']}</a></p>
   </div>
+  </div>
 </section>
-<section id="tables">
-  <h2>{S['tables_heading']}</h2>
-  <p>{S['tables_lede']}</p>
-  <div class="table-grid">{tiles}</div>
-</section>
-<div class="ad-slot" data-slot="home-after-tables"></div>
 <section>
   <h2>{P['heading']}</h2>
   <div data-ttw-progress-summary></div>
   <p><a href="/{lang}/practice/#progress">{P['view_link']}</a></p>
   <div data-ttw-ladder></div>
+  <p class="eyebrow">{S['nav_practice']}</p>
   <h2>{S['practice_heading']}</h2>
   <p>{S['practice_lede']}</p>
   <p><a class="btn" href="/{lang}/practice/">{S['practice_cta']}</a></p>
@@ -287,6 +312,15 @@ def home_page(lang):
   <p><a class="btn ghost" href="/{lang}/chart/">{S['chart_cta']}</a></p>
   <h2>{S['faq_heading']}</h2>
   {faq_html}
+</section>
+<section class="band closing-band">
+  <div class="band-in">
+  <p class="eyebrow eyebrow-light">{S['tagline']}</p>
+  <h2>{B['close_h']}</h2>
+  <p class="closing-lede">{B['close_p']}</p>
+  <p><a class="btn btn-light" href="/{lang}/practice/">{S['practice_cta']}</a></p>
+  <p class="fine">{B['close_fine']}</p>
+  </div>
 </section>
 <script>window.TT_STRINGS = {json.dumps(E, ensure_ascii=False)}; window.TT_QUICK_STRINGS = {json.dumps(Q, ensure_ascii=False)}; window.TT_PROGRESS_STRINGS = {json.dumps(P, ensure_ascii=False)}; window.TT_LADDER_STRINGS = {json.dumps(LADDER[lang], ensure_ascii=False)};</script>
 <script src="/assets/js/quiz.js" defer></script>
@@ -538,7 +572,14 @@ def root_page():
 <meta property="og:url" content="{BASE}/">
 <meta property="og:image" content="{BASE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -548,7 +589,7 @@ def root_page():
 <body>
 <header class="site-header">
   <div class="header-in wrap">
-    <a class="logo" href="/"><span class="logo-mark">×</span>Times<span class="logo-accent">Tables</span>World</a>
+    <a class="logo" href="/"><img class="logo-mark" src="/assets/logo.svg" alt="" width="34" height="34">Times<span class="logo-accent">Tables</span>World</a>
   </div>
 </header>
 <main class="wrap">
@@ -561,6 +602,14 @@ def root_page():
 </section>
 <section class="section">
   <div class="lang-cards">{cards}</div>
+</section>
+<section class="band closing-band">
+  <div class="band-in">
+  <p class="eyebrow eyebrow-light">{STR['en']['tagline']}</p>
+  <h2>Pick a table. Start today.</h2>
+  <p class="closing-lede">Every table from 1 to 20 is free — the full table, the trick that makes it stick, and practice that keeps your best streak on this device.</p>
+  <p class="fine">Free forever: no sign-up, no downloads, no paywall.</p>
+  </div>
 </section>
 </main>
 <footer class="site-footer">

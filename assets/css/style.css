@@ -33,7 +33,7 @@ body {
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 a { color: var(--brand-ink); }
 h1 { font-size: clamp(2.5rem, 5.2vw, 3.9rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; margin: 0 0 14px; }
-h1 span { color: var(--brand); }
+h1 span { color: var(--brand-ink); }
 h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin: var(--s5) 0 12px; }
 h3 { font-size: 1.18rem; font-weight: 700; margin: 20px 0 6px; }
 p { margin: 0 0 12px; }
@@ -54,7 +54,7 @@ p { margin: 0 0 12px; }
 .site-header { background: var(--brand-deep); }
 .header-in { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
 .logo { color: #fff; text-decoration: none; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 9px; }
-.logo-mark { background: #fff; color: var(--brand-ink); border-radius: var(--r-s); width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 900; }
+.logo-mark { width: 34px; height: 34px; border-radius: var(--r-s); display: block; flex: none; }
 .logo-accent { color: #8EDBFF; }
 .main-nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
 .main-nav a { color: #fff; text-decoration: none; font-weight: 600; padding: 7px 11px; border-radius: var(--r-s); }
@@ -227,4 +227,15 @@ table.mult-grid td.diag { background: var(--tint-1); font-weight: 800; color: va
   .main-nav { margin-left: 0; }
   .proof-row { gap: var(--s3); }
   .quiz-box, .progress-panel, .speed-panel { padding: 20px; }
+}
+
+/* Pass 2 — fresh-eyes layer: keyboard focus, selection, motion, anchors.
+   h1 accent words on light ground moved from --brand (#00B0FF, ~2.3:1)
+   to --brand-ink (#006BA6, ~5.9:1) above; deep bands keep their tint. */
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+::selection { background: color-mix(in srgb, var(--brand) 32%, #fff); color: var(--ink); }
+section[id], div[id="ladder"], div[id="teacher"], div[id="progress"] { scroll-margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto !important; }
 }

@@ -744,6 +744,39 @@ QUICK = {
                new_q="Nouvelle question", score_line="Score rapide : {c} / {a}", full_practice="Ouvrir l'entraînement complet →"),
 }
 
+HOME_BAND = {
+    "en": dict(
+        stat_tables="times tables", stat_modes="practice modes", stat_langs="languages",
+        close_h="Pick a table. Start today.",
+        close_p="Every table from 1 to 20 is free — the full table, the trick that makes it stick, and practice that keeps your best streak on this device.",
+        close_fine="Free forever: no sign-up, no downloads, no paywall.",
+    ),
+    "pt": dict(
+        stat_tables="tabuadas", stat_modes="modos de prática", stat_langs="idiomas",
+        close_h="Escolha uma tabuada. Comece hoje.",
+        close_p="Todas as tabuadas do 1 ao 20 são grátis — a tabela completa, o truque que faz cada uma fixar e a prática que guarda sua melhor sequência neste aparelho.",
+        close_fine="Grátis para sempre: sem cadastro, sem downloads e sem paywall.",
+    ),
+    "es": dict(
+        stat_tables="tablas de multiplicar", stat_modes="modos de práctica", stat_langs="idiomas",
+        close_h="Elige una tabla. Empieza hoy.",
+        close_p="Todas las tablas del 1 al 20 son gratis: la tabla completa, el truco que hace que se te quede y práctica que guarda tu mejor racha en este dispositivo.",
+        close_fine="Gratis para siempre: sin registro, sin descargas y sin muros de pago.",
+    ),
+    "id": dict(
+        stat_tables="tabel perkalian", stat_modes="mode latihan", stat_langs="bahasa",
+        close_h="Pilih satu tabel. Mulai hari ini.",
+        close_p="Semua tabel dari 1 sampai 20 gratis — tabel lengkap, trik yang membuat setiap tabel mudah diingat, dan latihan yang menyimpan rekor terbaikmu di perangkat ini.",
+        close_fine="Gratis selamanya: tanpa daftar, tanpa unduhan, tanpa paywall.",
+    ),
+    "fr": dict(
+        stat_tables="tables de multiplication", stat_modes="modes d'entraînement", stat_langs="langues",
+        close_h="Choisis une table. Commence aujourd'hui.",
+        close_p="Toutes les tables de 1 à 20 sont gratuites : la table complète, l'astuce qui fait retenir chacune et un entraînement qui garde ton meilleur score sur cet appareil.",
+        close_fine="Gratuit pour toujours : sans inscription, sans téléchargement et sans paywall.",
+    ),
+}
+
 HOME_EXTRA = {
     "en": dict(
         outcome_h="Master every times table from 1 to 20 — free",
