@@ -239,3 +239,8 @@ section[id], div[id="ladder"], div[id="teacher"], div[id="progress"] { scroll-ma
   *, *::before, *::after { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto !important; }
 }
+
+/* 16 Dec 2026 ads audit: leader hidden+unloaded on phones; wide creatives contained */
+@media (max-width:760px){.ad-slot.leader-slot{display:none}}
+.ad-slot{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.ad-slot iframe,.ad-slot img{max-width:100%}
