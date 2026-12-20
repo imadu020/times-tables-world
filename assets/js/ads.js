@@ -13,7 +13,7 @@
    paste its invoke code as the "native" value. */
 window.ADS_CONFIG = {
   slots: {
-    "native": ""
+    "native": "<script async data-cfasync=\"false\" src=\"https://bauval.org/21/a5df06d5bb42005d3a3f60adbf0c3776\"></script><div id=\"container-a5df06d5bb42005d3a3f60adbf0c3776\"></div>"
   }
 };
 
