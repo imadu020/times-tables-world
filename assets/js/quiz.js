@@ -95,7 +95,7 @@
 
     var streak = new Streak();
     streak.best = lsGet(LS_BEST);
-    var state = null, timer = null, interval = null;
+    var state = null, timer = null, interval = null, locked = false;
 
     /* table pages link here as /practice/?t=7 — preselect drill on that table;
        home links here as /practice/?mode=speed — preselect that mode */
@@ -124,6 +124,7 @@
       bestEl.textContent = streak.best;
     }
     function next() {
+      locked = false;
       state.q = makeQuestion(state.mode, state.opts);
       if (state.q.kind === "reverse") {
         qText.textContent = fmt(S.q_reverse, { a: state.q.a, p: state.q.product });
@@ -166,10 +167,11 @@
       renderStats(); next();
     }
     function submit() {
-      if (!state || !state.q) return;
+      if (!state || !state.q || locked) return;
       if (timer && timer.done) return;
-      var ok = checkAnswer(state.q, input.value);
       if (input.value === "") return;
+      locked = true; /* one answer per question — double-taps must not double-count */
+      var ok = checkAnswer(state.q, input.value);
       state.answered += 1;
       if (ok) state.score += 1;
       /* per-language progress (progress.js): drill credits its one table,

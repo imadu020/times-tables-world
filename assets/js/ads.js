@@ -1,54 +1,31 @@
-/* Times Tables World — ad loader. Adsterra NOT yet wired (registration is in
-   the launch chain owed — see CHAIN_OWED.md). Slot structures (Wave 4):
-   page-top = leader on every page; home-after-tables = in-content on home;
-   table-after-grid = after the table grid on table pages; practice-after =
-   BELOW the practice box (never inside or interrupting an active round);
-   chart-after = after the printable grids (kept out of the print area and
-   hidden by the print stylesheet); page-bottom = 300x250 + Native.
-   NO popunder, NO social bar. Empty slots remove themselves — nothing
-   shows until real keys are pasted. Family-safe categories only
-   (children's education site). */
+/* Times Tables World — ad loader. Imad ads order 20 Dec 2026: exactly
+   ONE Native slot per page, near the tool/result first screen (home:
+   below the quick-practice hero; table pages: right after the table;
+   practice: below the practice box, never inside an active round;
+   chart: between the 12x12 and 20x20 grids, hidden when printing;
+   root/about: after the language cards / hero). Privacy and 404 are
+   ad-free (no slot, no loader). NO Smartlink, NO popunder, NO social
+   bar, no banners.
+   Adsterra is NOT yet registered for this site (see CHAIN_OWED.md), so
+   the Native key below is EMPTY and no key was invented: the empty
+   slot removes itself and nothing shows. When the real Native unit
+   exists (family-safe categories only — children's education site),
+   paste its invoke code as the "native" value. */
 window.ADS_CONFIG = {
   slots: {
-    "page-top": "",
-    "home-after-tables": "",
-    "table-after-grid": "",
-    "practice-after": "",
-    "chart-after": "",
-    "page-bottom": ""
-  },
-  smartlink: ""
+    "native": ""
+  }
 };
 
-/* Loader (16 Dec 2026 ads audit fix, fleet pattern from image-tools):
-   - Slots load ONE AT A TIME. Banner units share the global
-     `atOptions`; injecting both at once let the second unit's config
-     overwrite the first before its script ran, so at most one banner
-     could show. Sequential loading keeps each config with its script.
-   - The label appears only when an ad actually fills.
-   - A slot whose ad never fills removes itself after 20s (was 4.5s,
-     which deleted slow-filling ads on mobile connections).
-   - A slot hidden by CSS at this width (728px leader on phones) is
-     not loaded at all — no invisible impressions.
-   - Empty config (keys not yet captured): every slot removes itself
-     at once, nothing shows, no blank box. Paste this site's own
-     Adsterra codes into ADS_CONFIG above when they exist. */
+/* Loader (fleet pattern):
+   - The "Advertisement" label appears only when an ad actually fills.
+   - A slot whose ad never fills removes itself after 20s (slow mobile
+     connections get a fair chance; no blank box is left behind).
+   - Empty config (key not yet captured): the slot removes itself at
+     once, nothing shows. */
 (function () {
   var cfg = window.ADS_CONFIG || { slots: {} };
   function run() {
-    if (cfg.smartlink) {
-      var foot = document.querySelector(".site-foot-in, footer .foot-in, footer");
-      if (foot && !foot.querySelector(".ad-sponsored")) {
-        var p = document.createElement("p");
-        p.className = "small ad-sponsored";
-        var a = document.createElement("a");
-        a.href = cfg.smartlink;
-        a.rel = "sponsored noopener";
-        a.textContent = "Sponsored";
-        p.appendChild(a);
-        foot.appendChild(p);
-      }
-    }
     var queue = Array.prototype.slice.call(
       document.querySelectorAll(".ad-slot[data-slot]"));
     function filled(el) {

@@ -15,7 +15,7 @@
     var feedback = box.querySelector("#qq-feedback");
     var scoreEl = box.querySelector("#qq-score");
     var QS = window.TT_QUICK_STRINGS || {};
-    var q = null, answered = 0, correct = 0;
+    var q = null, answered = 0, correct = 0, locked = false;
 
     function fmt(tpl, map) {
       return String(tpl || "").replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; });
@@ -24,12 +24,14 @@
       if (scoreEl) scoreEl.textContent = fmt(QS.score_line, { c: correct, a: answered });
     }
     function next() {
+      locked = false;
       q = window.TTQuiz.makeQuestion("mixed", { maxTable: 12 });
       qText.textContent = fmt(S.q_normal, { a: q.a, b: q.b });
       input.value = ""; feedback.textContent = ""; feedback.className = "q-feedback";
     }
     function submit() {
-      if (!q || input.value === "") return;
+      if (!q || locked || input.value === "") return;
+      locked = true; /* one answer per question — double-taps must not double-count */
       var ok = window.TTQuiz.checkAnswer(q, input.value);
       answered += 1;
       if (ok) correct += 1;

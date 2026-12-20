@@ -19,6 +19,14 @@ BASE = "https://times-tables-world.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 INDEXNOW_KEY = "5e9d785d35b491231eb89fabb0cb7170"
 BRAND = "Times Tables World"
+SKIP = {"en": "Skip to content", "pt": "Saltar para o conteúdo",
+        "es": "Saltar al contenido", "id": "Lewati ke konten",
+        "fr": "Aller au contenu"}
+# Imad ads order 20 Dec 2026: exactly ONE Native slot per page, near the
+# tool/result first screen; privacy + 404 ad-free; no Smartlink, no
+# popunder, no social bar. The Native key does not exist yet (Adsterra
+# not registered for this site — CHAIN_OWED.md), so the slot is empty
+# and self-removes until the real key is pasted into assets/js/ads.js.
 TABLES = list(range(1, 21))
 ROUTES = [""] + [f"table/{n}/" for n in TABLES] + ["practice/", "chart/", "about/", "privacy/"]
 
@@ -72,11 +80,13 @@ def head(lang, title, desc, route, ld_extra="", noindex=False):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image" content="{BASE}/og-image.png">
+<meta property="og:image:alt" content="{BRAND} — multiplication tables, practice and printable charts">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{BASE}/assets/og.png">
+<meta name="twitter:image" content="{BASE}/og-image.png">
+<meta name="theme-color" content="#3949ab">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -88,11 +98,12 @@ def head(lang, title, desc, route, ld_extra="", noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=rounded18b">
+<link rel="stylesheet" href="/assets/css/style.css?v=native20dec">
 {alt_links(route)}<script type="application/ld+json">{json.dumps(ld)}</script>
 {ld_extra}
 </head>
 <body>
+<a class="skip-link" href="#main">{SKIP[lang]}</a>
 <header class="site-header">
   <div class="header-in wrap">
     <a class="logo" href="/{lang}/"><img class="logo-mark" src="/assets/logo.svg" alt="" width="34" height="34">Times<span class="logo-accent">Tables</span>World</a>
@@ -100,7 +111,7 @@ def head(lang, title, desc, route, ld_extra="", noindex=False):
     {lang_nav(lang, route)}
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main">
 """
 
 
@@ -198,10 +209,10 @@ def directory():
             '</section>\n')
 
 
-def foot(lang):
+def foot(lang, ads=True):
     S = STR[lang]
-    return f"""<div class="ad-slot" data-slot="page-bottom"></div>
-</main>
+    ads_js = '<script src="/assets/js/ads.js?v=native20dec" defer></script>\n' if ads else ""
+    return f"""</main>
 <div class="wrap">{sisters()}</div>
 <footer class="site-footer">
   <div class="wrap">
@@ -209,8 +220,7 @@ def foot(lang):
   <p class="foot-links"><a href="/{lang}/about/">{S['foot_links_about']}</a> · <a href="/{lang}/privacy/">{S['foot_links_privacy']}</a> · <a href="/{lang}/chart/">{S['nav_chart']}</a> · <a href="/{lang}/practice/">{S['nav_practice']}</a></p>
   </div>
 </footer>
-<script src="/assets/js/ads.js" defer></script>
-</body>
+{ads_js}</body>
 </html>
 """
 
@@ -230,41 +240,13 @@ def faq_ld(faqs):
     return '<script type="application/ld+json">' + json.dumps(data) + '</script>'
 
 
-# 16 Dec 2026 ads audit: the 728x90 leader sits BELOW the hero, never
-# above it (fleet pattern). head() no longer emits it; page() inserts
-# it after the hero section, or at the top of the body on hero-less
-# pages. The loader viewport-gates it on phones.
-LEADER_SLOT = '<div class="ad-slot leader-slot" data-slot="page-top"></div>\n'
-
-
-def _leader_below_hero(body):
-    i = body.find('class="hero')
-    if i == -1:
-        i = body.find("hero-band")
-    if i == -1:
-        i = body.find('class="band page-band"')
-    if i == -1:
-        return LEADER_SLOT + body
-    start = body.rfind("<section", 0, i)
-    if start == -1:
-        return LEADER_SLOT + body
-    depth = 0
-    for m in re.finditer(r"</?section\b[^>]*>", body[start:]):
-        depth += -1 if m.group(0).startswith("</") else 1
-        if depth == 0:
-            end = start + m.end()
-            return body[:end] + "\n" + LEADER_SLOT + body[end:]
-    return LEADER_SLOT + body
-
-
-def page(lang, title, desc, route, body, ld_extra=""):
-    body = _leader_below_hero(body)
+def page(lang, title, desc, route, body, ld_extra="", ads=True):
     if route:
         ld_extra = ld_extra + breadcrumb_ld(lang, strip_tags(title).split(" | ")[0], route)
     html = head(lang, title, desc, route, ld_extra) + body
     if route == "" and lang == "en":
         html += directory()
-    return html + foot(lang)
+    return html + foot(lang, ads=ads)
 
 
 # ------------------------------------------------------------ home
@@ -311,13 +293,13 @@ def home_page(lang):
   </div>
   </div>
 </section>
+<div class="ad-slot" data-slot="native"></div>
 <section id="tables" class="home-tables">
   <p class="eyebrow">{S['nav_tables']}</p>
   <h2>{S['tables_heading']}</h2>
   <p>{S['tables_lede']}</p>
   <div class="table-grid">{tiles}</div>
 </section>
-<div class="ad-slot" data-slot="home-after-tables"></div>
 <section class="band band-tint">
   <div class="band-in section">
   <div class="note-box outcome-box">
@@ -357,10 +339,10 @@ def home_page(lang):
   </div>
 </section>
 <script>window.TT_STRINGS = {json.dumps(E, ensure_ascii=False)}; window.TT_QUICK_STRINGS = {json.dumps(Q, ensure_ascii=False)}; window.TT_PROGRESS_STRINGS = {json.dumps(P, ensure_ascii=False)}; window.TT_LADDER_STRINGS = {json.dumps(LADDER[lang], ensure_ascii=False)};</script>
-<script src="/assets/js/quiz.js" defer></script>
+<script src="/assets/js/quiz.js?v=native20dec" defer></script>
 <script src="/assets/js/progress.js" defer></script>
 <script src="/assets/js/ladder.js" defer></script>
-<script src="/assets/js/quick.js" defer></script>"""
+<script src="/assets/js/quick.js?v=native20dec" defer></script>"""
     title = strip_tags(S["hero_h1"]).replace("—", "—") + f" | {BRAND}"
     return page(lang, title, S["meta_home"], "", body, faq_ld(faqs))
 
@@ -401,7 +383,7 @@ def table_page(lang, n):
 </section>
 <section>
   <div class="table-card"><table>{rows}</table></div>
-  <div class="ad-slot" data-slot="table-after-grid"></div>
+  <div class="ad-slot" data-slot="native"></div>
   <div class="trick-box"><h2>{bulb_svg} {S['trick_heading'].format(n=n)}</h2><p>{t}</p></div>
   <div class="btn-row">
     <a class="btn" href="/{lang}/practice/?t={n}">{S['practice_this'].format(n=n)}</a>
@@ -475,7 +457,7 @@ def practice_page(lang):
   <p class="small">{E['saved_note']}</p>
 </div>
 </section>
-<div class="ad-slot" data-slot="practice-after"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section id="ladder">
   <div data-ttw-ladder></div>
 </section>
@@ -511,7 +493,7 @@ def practice_page(lang):
 </section>
 <script>window.TT_STRINGS = {strings_js}; window.TT_PROGRESS_STRINGS = {json.dumps(PROGRESS[lang], ensure_ascii=False)}; window.TT_LADDER_STRINGS = {json.dumps(LADDER[lang], ensure_ascii=False)}; window.TT_TEACHER_STRINGS = {json.dumps(T, ensure_ascii=False)};</script>
 <script src="/assets/js/progress.js" defer></script>
-<script src="/assets/js/quiz.js" defer></script>
+<script src="/assets/js/quiz.js?v=native20dec" defer></script>
 <script src="/assets/js/ladder.js" defer></script>
 <script src="/assets/js/teacher.js" defer></script>"""
     return page(lang, f"{strip_tags(S['practice_h1'])} | {BRAND}", S["meta_practice"], "practice/", body)
@@ -541,10 +523,12 @@ def chart_page(lang):
 <section>
   <h2>{S['grid12']}</h2>
   {grid_html(12)}
+</section>
+<div class="ad-slot no-print" data-slot="native"></div>
+<section>
   <h2>{S['grid20']}</h2>
   {grid_html(20)}
-</section>
-<div class="ad-slot no-print" data-slot="chart-after"></div>"""
+</section>"""
     return page(lang, f"{S['grid12']} & {S['grid20']} | {BRAND}", S["meta_chart"], "chart/", body)
 
 
@@ -559,6 +543,7 @@ def about_page(lang):
   <h1>{S['about_h1']}</h1>
   </div>
 </section>
+<div class="ad-slot" data-slot="native"></div>
 <section>{paras}
 <p><a href="/{lang}/practice/">{S['practice_cta']}</a></p>
 </section>"""
@@ -575,7 +560,7 @@ def privacy_page(lang):
   </div>
 </section>
 <section><p>{PRIVACY[lang]}</p></section>"""
-    return page(lang, f"{S['foot_links_privacy']} | {BRAND}", S["meta_home"], "privacy/", body)
+    return page(lang, f"{S['foot_links_privacy']} | {BRAND}", S["meta_home"], "privacy/", body, ads=False)
 
 
 # ------------------------------------------------------------ root chooser
@@ -604,8 +589,10 @@ def root_page():
 <meta property="og:title" content="{BRAND} — Times Tables in 5 Languages">
 <meta property="og:description" content="Every times table from 1 to 20, with tricks, a timed practice game and free printable charts — in 5 languages.">
 <meta property="og:url" content="{BASE}/">
-<meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image" content="{BASE}/og-image.png">
+<meta property="og:image:alt" content="{BRAND} — multiplication tables, practice and printable charts">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3949ab">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -617,27 +604,29 @@ def root_page():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=rounded18b">
+<link rel="stylesheet" href="/assets/css/style.css?v=native20dec">
 {alts}<script type="application/ld+json">{json.dumps(ld)}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">{SKIP['en']}</a>
 <header class="site-header">
   <div class="header-in wrap">
     <a class="logo" href="/"><img class="logo-mark" src="/assets/logo.svg" alt="" width="34" height="34">Times<span class="logo-accent">Tables</span>World</a>
   </div>
 </header>
 {FLEET_SEARCH}
-<main class="wrap">
+<main class="wrap" id="main">
 <section class="band hero-band">
   <div class="band-in">
   <p class="eyebrow eyebrow-light">{STR['en']['tagline']}</p>
-  <h1>Times Tables <span>World</span>.</h1>
+  <h1>Learn every times table — <span>in your language</span></h1>
   <p class="lede">Every multiplication table from 1 to 20 — the full table, the trick that makes it stick, a timed practice game and free printable charts. Choose your language:</p>
   </div>
 </section>
 <section class="section">
   <div class="lang-cards">{cards}</div>
 </section>
+<div class="ad-slot" data-slot="native"></div>
 <section class="band closing-band">
   <div class="band-in">
   <p class="eyebrow eyebrow-light">{STR['en']['tagline']}</p>
@@ -646,12 +635,14 @@ def root_page():
   <p class="fine">Free forever: no sign-up, no downloads, no paywall.</p>
   </div>
 </section>
+<section class="wrap" style="padding:8px 20px 28px"><h2>New guide</h2><p><a href="/en/learn-times-tables-in-order/"><strong>Learn times tables in this order</strong></a> — the parent roadmap: order, tricks, 5-minute daily plan.</p></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
   <p><strong>{BRAND}</strong> — free multiplication tables, tricks, practice and printable charts in 5 languages. Part of the WebMint fleet of free tools.</p>
   </div>
 </footer>
+<script src="/assets/js/ads.js?v=native20dec" defer></script>
 </body>
 </html>
 """
@@ -675,9 +666,18 @@ def build():
         f'<link rel="canonical" href="{BASE}/en/">', "") + """
 <section class="band page-band"><div class="band-in"><h1>That page has <span>multiplied away</span></h1>
 <p class="lede">The page you asked for does not exist. Start again from <a href="/en/">the English home page</a> — or pick your language: <a href="/pt/">Português</a> · <a href="/es/">Español</a> · <a href="/id/">Bahasa Indonesia</a> · <a href="/fr/">Français</a>.</p></div></section>
-""" + foot("en")
+""" + foot("en", ads=False)
 
     for rel, html in PAGES.items():
+        n_slots = html.count('class="ad-slot')
+        want = 0 if (rel == "404.html" or rel.endswith("privacy/index.html")) else 1
+        assert n_slots == want, f"{rel}: {n_slots} ad slots, want {want}"
+        assert "smartlink" not in html.lower(), f"{rel}: smartlink present"
+        for old in ("page-top", "page-bottom", "home-after-tables",
+                    "table-after-grid", "practice-after", "chart-after"):
+            assert old not in html, f"{rel}: old slot {old} present"
+        if want == 0:
+            assert "ads.js" not in html, f"{rel}: ads.js on ad-free page"
         dest = os.path.join(ROOT, rel)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, "w") as fh:
@@ -698,6 +698,7 @@ def build():
         for m in LANGS:
             pr = "1.0" if route == "" else ("0.9" if route.startswith("table/") else "0.7")
             sm.append(url_block(f"{BASE}/{m}/{route}", route, pr))
+    sm.append(f'  <url><loc>{BASE}/en/learn-times-tables-in-order/</loc><lastmod>2026-12-12</lastmod></url>')
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as fh:
         fh.write("\n".join(sm))
@@ -705,7 +706,7 @@ def build():
         fh.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     with open(os.path.join(ROOT, INDEXNOW_KEY + ".txt"), "w") as fh:
         fh.write(INDEXNOW_KEY)
-    n_urls = 1 + len(ROUTES) * len(LANGS)
+    n_urls = 2 + len(ROUTES) * len(LANGS)
     print(f"Built {len(PAGES)} pages, {n_urls} sitemap URLs, {len(LANGS)} languages, tables 1-20.")
 
 

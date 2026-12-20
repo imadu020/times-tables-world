@@ -241,7 +241,6 @@ section[id], div[id="ladder"], div[id="teacher"], div[id="progress"] { scroll-ma
 }
 
 /* 16 Dec 2026 ads audit: leader hidden+unloaded on phones; wide creatives contained */
-@media (max-width:760px){.ad-slot.leader-slot{display:none}}
 .ad-slot{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .ad-slot iframe,.ad-slot img{max-width:100%}
 
@@ -264,3 +263,7 @@ h1,h2,h3,h4,.logo,.brand,.foot-brand{font-family:"Nunito","Source Sans 3",system
 .eyebrow,.kicker,.hero-kicker,.show-eyebrow{font-family:"Nunito","Source Sans 3",sans-serif;font-weight:700;letter-spacing:0;text-transform:none;font-style:normal}
 h1>span,h2>span,h1 em,h1 .hl,h2 .hl,h1 .mint-word,.logo-accent{color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor!important;font-style:normal}
 .btn,button{letter-spacing:0}
+
+/* skip link (20 Dec 2026) */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--brand-deep,#01579B);color:#fff;padding:10px 16px;z-index:100;border-radius:0 0 8px 0;font-weight:700}
+.skip-link:focus{left:0;color:#fff}
