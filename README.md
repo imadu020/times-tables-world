@@ -9,3 +9,5 @@ One multiplication engine in five languages — English, Portuguese (BR), Spanis
 - **BASE** in build.py assumes the Pages project name `times-tables-world` — confirm at Pages creation; if the name differs, update BASE and rebuild before pushing.
 - **Ads:** fleet slot structure in `assets/js/ads.js` (page-top 728×90, page-bottom 300×250 + Native), keys empty until Adsterra registration. NO popunder, NO social bar. Family-safe categories only.
 - Launch chain still owed: see `CHAIN_OWED.md`.
+
+- Parent guides: [Learn times tables in this order](https://times-tables-world.pages.dev/en/learn-times-tables-in-order/) · [The 6 hardest times table facts drill](https://times-tables-world.pages.dev/en/hardest-times-tables-facts/)

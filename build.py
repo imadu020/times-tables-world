@@ -52,7 +52,7 @@ def lang_nav(lang, route):
     return f'<div class="lang-nav"><span class="lang-label">{STR[lang]["switch_label"]}:</span>{items}</div>'
 
 
-def head(lang, title, desc, route, ld_extra="", noindex=False):
+def head(lang, title, desc, route, ld_extra="", noindex=False, en_only=False):
     S = STR[lang]
     path = f"/{lang}/{route}"
     url = BASE + path
@@ -99,7 +99,7 @@ def head(lang, title, desc, route, ld_extra="", noindex=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v=native20dec">
-{alt_links(route)}<script type="application/ld+json">{json.dumps(ld)}</script>
+{"" if en_only else alt_links(route)}<script type="application/ld+json">{json.dumps(ld)}</script>
 {ld_extra}
 </head>
 <body>
@@ -108,7 +108,7 @@ def head(lang, title, desc, route, ld_extra="", noindex=False):
   <div class="header-in wrap">
     <a class="logo" href="/{lang}/"><img class="logo-mark" src="/assets/logo.svg" alt="" width="34" height="34">Times<span class="logo-accent">Tables</span>World</a>
     <nav class="main-nav">{nav}</nav>
-    {lang_nav(lang, route)}
+    {lang_nav(lang, "" if en_only else route)}
   </div>
 </header>
 <main class="wrap" id="main">
@@ -240,10 +240,10 @@ def faq_ld(faqs):
     return '<script type="application/ld+json">' + json.dumps(data) + '</script>'
 
 
-def page(lang, title, desc, route, body, ld_extra="", ads=True):
+def page(lang, title, desc, route, body, ld_extra="", ads=True, en_only=False):
     if route:
         ld_extra = ld_extra + breadcrumb_ld(lang, strip_tags(title).split(" | ")[0], route)
-    html = head(lang, title, desc, route, ld_extra) + body
+    html = head(lang, title, desc, route, ld_extra, en_only=en_only) + body
     if route == "" and lang == "en":
         html += directory()
     return html + foot(lang, ads=ads)
@@ -326,6 +326,7 @@ def home_page(lang):
   <h2>{S['chart_heading']}</h2>
   <p>{S['chart_lede']}</p>
   <p><a class="btn ghost" href="/{lang}/chart/">{S['chart_cta']}</a></p>
+  {('<h2>Parent guides</h2><p><a href="/en/learn-times-tables-in-order/"><strong>Learn times tables in this order</strong></a> \u2014 the roadmap: 2, 5, 10 first, 7 and 8 last, 5-minute daily plan.</p><p><a href="/en/hardest-times-tables-facts/"><strong>The 6 hardest times table facts</strong></a> \u2014 6\u00d77, 6\u00d78, 7\u00d78 and friends, with a mixed drill of just those.</p>' if lang == "en" else "")}
   <h2>{S['faq_heading']}</h2>
   {faq_html}
 </section>
@@ -391,6 +392,7 @@ def table_page(lang, n):
   </div>
   <h2>{S['ext_heading'].format(n=n)}</h2>
   <div class="table-card ext-table"><table>{ext_rows}</table></div>
+  {('<h2>Parent guides</h2><p><a href="/en/learn-times-tables-in-order/"><strong>Learn times tables in this order</strong></a> \u2014 the roadmap: 2, 5, 10 first, 7 and 8 last, 5-minute daily plan.</p><p><a href="/en/hardest-times-tables-facts/"><strong>The 6 hardest times table facts</strong></a> \u2014 6\u00d77, 6\u00d78, 7\u00d78 and friends, with a mixed drill of just those.</p>' if lang == "en" else "")}
   <h2>{S['faq_heading']}</h2>
   {faq_html}
   <div class="prev-next">{prev_link}{next_link}</div>
@@ -563,6 +565,157 @@ def privacy_page(lang):
     return page(lang, f"{S['foot_links_privacy']} | {BRAND}", S["meta_home"], "privacy/", body, ads=False)
 
 
+# ------------------------------------------------------------ EN guides (21 Dec slot #61)
+# Learn-in-order was an orphan file outside PAGES (rebuild would drop it from
+# the build; sitemap carried it by hand). Both guides now build here.
+def learn_order_page():
+    faqs = [
+        ("In what order should a child learn the times tables?",
+         "Start with 2, 5 and 10 (counting patterns), then 3 and 4, then 6 and 9 (patterns and tricks), and leave 7 and 8 \u2014 the hardest \u2014 until last. Tables 11\u201320 come after, built from tables already known."),
+        ("What is the fastest way to learn multiplication tables?",
+         "Patterns beat chanting: doubling for \u00d72 and \u00d74, half of \u00d710 for \u00d75, the finger trick and digit-sum for \u00d79, then short daily mixed practice. Five focused minutes daily beats an hour once a week."),
+        ("At what age should a child know their times tables?",
+         "Most curricula expect tables to 10\u00d710 or 12\u00d712 by about age 9\u201311 (Years 4\u20135 / grades 3\u20135), but ranges vary by country and child. Steady daily practice matters more than the birthday."),
+        ("How long should a child practise times tables each day?",
+         "Five to ten focused minutes most days, mixing new facts with old ones, works better than one long weekly session. Stop while it is still going well."),
+    ]
+    faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faqs)
+    body = f"""
+<section class="band page-band"><div class="band-in">
+<p class="eyebrow eyebrow-light">Parent roadmap</p>
+<h1>Learn Times Tables in This Order</h1>
+<p class="lede"><strong>Answer in 10 seconds:</strong> learn <strong>2, 5, 10</strong> first (easy patterns), then <strong>3, 4</strong>, then <strong>6, 9</strong> (tricks), and <strong>7, 8 last</strong> \u2014 they are the hardest. Five minutes of mixed practice daily beats an hour once a week.</p>
+</div></section>
+<div class="ad-slot" data-slot="native"></div>
+<section>
+<h2>The order, stage by stage</h2>
+<ol>
+<li><strong>Stage 1 \u2014 patterns:</strong> <a href="/en/table/2/">2 times table</a> (doubling), <a href="/en/table/5/">5 times table</a> (ends in 0 or 5), <a href="/en/table/10/">10 times table</a> (add a zero).</li>
+<li><strong>Stage 2 \u2014 build:</strong> <a href="/en/table/3/">3 times table</a> (double plus one more group), <a href="/en/table/4/">4 times table</a> (double the doubles).</li>
+<li><strong>Stage 3 \u2014 tricks:</strong> <a href="/en/table/6/">6 times table</a> (\u00d75 plus one more group), <a href="/en/table/9/">9 times table</a> (finger trick, digits add to 9).</li>
+<li><strong>Stage 4 \u2014 hardest last:</strong> <a href="/en/table/7/">7 times table</a>, <a href="/en/table/8/">8 times table</a> \u2014 by now most facts are already known reversed (7\u00d76 was learned as 6\u00d77). The few left are on our <a href="/en/hardest-times-tables-facts/">hardest facts drill</a>.</li>
+<li><strong>Stage 5 \u2014 beyond:</strong> tables 11\u201320 split into known parts, e.g. 16\u00d77 = 10\u00d77 + 6\u00d77 = 70 + 42 = 112.</li>
+</ol>
+<h2>Why not 1, 2, 3, 4\u2026 in number order?</h2>
+<p>Number order puts the hardest tables in the middle with nothing to lean on. The staged order means each new table is built from one already known, and the turnaround rule (6\u00d78 = 8\u00d76) means every fact is learned once, not twice. After the 2s, 5s and 10s, only a small corner of the grid is truly new.</p>
+<h2>The 5-minute daily plan</h2>
+<p>Minute 1\u20132: chant the new table with its trick. Minute 3\u20134: mixed questions from all tables learned so far \u2014 this is where chanting turns into recall, and where children who freeze on mixed questions get unstuck. Minute 5: the <a href="/en/practice/">timed practice game</a>. Print a free <a href="/en/chart/">chart</a> for the fridge. Tables are also in Portugu\u00eas, Espa\u00f1ol, Bahasa Indonesia and Fran\u00e7ais from the <a href="/">homepage</a>.</p>
+<p class="small">Free \u00b7 No sign-up \u00b7 Runs on your device \u00b7 Printable charts</p>
+<h2>Questions, answered</h2>
+{faq_html}
+</section>
+"""
+    return page("en", f"Learn Times Tables in This Order \u2014 Roadmap + 5-Minute Plan | {BRAND}",
+                "In what order should a child learn times tables? 2, 5, 10 first, 7 and 8 last \u2014 plus the fastest pattern tricks and a 5-minute daily practice plan.",
+                "learn-times-tables-in-order/", body, faq_ld(faqs), en_only=True)
+
+
+HARD_FACTS = [
+    (6, 7, "5 sevens are 35, plus one more 7", "48 (that is 6\u00d78)"),
+    (6, 8, "double 6\u00d74 = 24", "42 or 54 (its neighbours)"),
+    (6, 9, "6 tens are 60, minus 6 \u2014 digits add to 9", "56 (that is 7\u00d78)"),
+    (7, 7, "one less than 50; odd \u00d7 odd is odd", "48 (even \u2014 impossible here)"),
+    (7, 8, "say 5, 6, 7, 8: 56 = 7\u00d78", "54 (that is 6\u00d79)"),
+    (8, 8, "double three times: 8, 16, 32, 64", "63 (that is 7\u00d79)"),
+]
+
+
+def hardest_facts_page():
+    faqs = [
+        ("Which times table facts are the hardest?",
+         "Facts where both numbers are 6 to 9 \u2014 6\u00d77, 6\u00d78, 6\u00d79, 7\u00d77, 7\u00d78 and 8\u00d78 \u2014 are slowest and most often mixed up, because their answers (42, 48, 54, 49, 56, 64) sit close together and none has an easy counting pattern."),
+        ("Why does my child know the chant but freeze on mixed questions?",
+         "Chanting a table in order uses counting, not recall. Mixed questions need each fact on its own. Short daily mixed practice on just the hard facts \u2014 not the whole chart \u2014 is what turns chanting into recall."),
+        ("How do you remember 7 \u00d7 8 = 56?",
+         "Say the sequence 5, 6, 7, 8: 56 = 7 \u00d7 8. The answer and the question are the digits 5-6-7-8 in a row."),
+        ("How long should hard-facts practice take?",
+         "Four or five minutes on the six hard facts, mixed with a few easy wins, most days for a week or two. Short and often beats one long drill."),
+    ]
+    faq_html = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faqs)
+    rows = "".join(
+        f'<tr><td><strong>{a} \u00d7 {b} = {a*b}</strong></td><td>{route}</td><td>{mix}</td></tr>'
+        for a, b, route, mix in HARD_FACTS)
+    options = "".join(f'<option value="{i}">{a} \u00d7 {b}</option>' for i, (a, b, r, m) in enumerate(HARD_FACTS))
+    facts_json = json.dumps([[a, b, a * b, r, m] for a, b, r, m in HARD_FACTS])
+    body = f"""
+<section class="band page-band"><div class="band-in">
+<p class="eyebrow eyebrow-light">Hardest facts drill</p>
+<h1>The 6 Hardest Times Table Facts \u2014 and a Drill for Just Those</h1>
+<p class="lede"><strong>Answer in 10 seconds:</strong> almost all the trouble is six facts \u2014 <strong>6\u00d77, 6\u00d78, 6\u00d79, 7\u00d77, 7\u00d78, 8\u00d78</strong>. Their answers sit close together, so they get swapped. Give each one a sure route below, then drill only these, mixed up.</p>
+</div></section>
+<div class="ad-slot" data-slot="native"></div>
+<section>
+<h2>Pick a fact, get its sure route</h2>
+<div class="quiz-box">
+<label for="hf-pick"><strong>Fact</strong></label>
+<select id="hf-pick">{options}</select>
+<p id="hf-route" aria-live="polite"></p>
+</div>
+<h2>Mixed drill: 12 questions, only the hard six</h2>
+<p>Both ways round (6\u00d78 and 8\u00d76), shuffled \u2014 the way mixed questions actually arrive. Score stays on this device; nothing is sent anywhere.</p>
+<div class="quiz-box">
+<div class="q-text" id="hf-q"></div>
+<div class="q-answer-row">
+<input id="hf-input" type="number" inputmode="numeric" placeholder="Your answer" aria-label="Your answer">
+<button class="btn" id="hf-check" type="button">Check</button>
+<button class="btn ghost" id="hf-restart" type="button">Restart drill</button>
+</div>
+<div class="q-feedback" id="hf-feedback" aria-live="polite"></div>
+<p class="small" id="hf-score"></p>
+<button class="btn ghost" id="hf-copy" type="button">Copy my result</button>
+</div>
+<h2>Each hard fact, its route, and its usual mix-up</h2>
+<table><thead><tr><th>Fact</th><th>A sure route to it</th><th>Often confused with</th></tr></thead>
+<tbody>{rows}</tbody></table>
+<h2>Whole-chart drilling vs hard-facts drilling</h2>
+<table><thead><tr><th></th><th>Whole chart every time</th><th>Hard six only (this page)</th></tr></thead><tbody>
+<tr><td>Time</td><td>Long; mostly facts already known</td><td>4\u20135 minutes</td></tr>
+<tr><td>What it trains</td><td>Counting along the chant</td><td>Recall of the facts that actually fail</td></tr>
+<tr><td>Honest limit</td><td>Useful when first learning a table</td><td>Only works once the easy tables (2, 5, 10) are known \u2014 see the <a href="/en/learn-times-tables-in-order/">learn-in-order roadmap</a></td></tr>
+</tbody></table>
+<p>Ready for everything mixed? The full <a href="/en/practice/">practice game</a> covers all tables 1\u201320, and each table page (try the <a href="/en/table/7/">7 times table</a> and <a href="/en/table/8/">8 times table</a>) has its own trick and printable chart.</p>
+<p class="small">Free \u00b7 No sign-up \u00b7 Runs on your device \u00b7 No watermark</p>
+<h2>Questions, answered</h2>
+{faq_html}
+</section>
+<script>
+var HF = {facts_json};
+var pick = document.getElementById('hf-pick'), route = document.getElementById('hf-route');
+function showRoute() {{ var f = HF[+pick.value];
+  route.textContent = f[0] + ' \u00d7 ' + f[1] + ' = ' + f[2] + ' \u2014 route: ' + f[3] + '. Watch out for ' + f[4] + '.'; }}
+pick.addEventListener('change', showRoute); showRoute();
+var deck = [], idx = 0, right = 0, wrong = [];
+function shuffle(a) {{ for (var i = a.length - 1; i > 0; i--) {{ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }} return a; }}
+function start() {{ deck = shuffle(HF.concat(HF.map(function(f) {{ return [f[1], f[0], f[2], f[3], f[4]]; }})));
+  idx = 0; right = 0; wrong = []; show(); }}
+function show() {{ var q = document.getElementById('hf-q'), sc = document.getElementById('hf-score');
+  document.getElementById('hf-feedback').textContent = '';
+  document.getElementById('hf-input').value = '';
+  if (idx >= deck.length) {{ q.textContent = 'Drill finished.';
+    sc.textContent = 'Score: ' + right + ' / ' + deck.length + (wrong.length ? '. Still shaky: ' + wrong.join(', ') + ' \u2014 drill those again tomorrow.' : '. All six solid both ways round.');
+    return; }}
+  q.textContent = deck[idx][0] + ' \u00d7 ' + deck[idx][1] + ' = ?';
+  sc.textContent = 'Question ' + (idx + 1) + ' of ' + deck.length + ' \u00b7 right so far: ' + right; }}
+function check() {{ if (idx >= deck.length) return;
+  var v = parseInt(document.getElementById('hf-input').value, 10), f = deck[idx];
+  var fb = document.getElementById('hf-feedback');
+  if (v === f[2]) {{ right++; fb.textContent = 'Right: ' + f[0] + ' \u00d7 ' + f[1] + ' = ' + f[2] + '.'; }}
+  else {{ wrong.push(f[0] + '\u00d7' + f[1]); fb.textContent = 'Not quite: ' + f[0] + ' \u00d7 ' + f[1] + ' = ' + f[2] + ' (' + f[3] + ').'; }}
+  idx++; setTimeout(show, 900); }}
+document.getElementById('hf-check').addEventListener('click', check);
+document.getElementById('hf-input').addEventListener('keydown', function(e) {{ if (e.key === 'Enter') check(); }});
+document.getElementById('hf-restart').addEventListener('click', start);
+document.getElementById('hf-copy').addEventListener('click', function() {{
+  var t = 'Hardest times table facts drill: ' + right + '/' + deck.length + ' \u2014 times-tables-world.pages.dev/en/hardest-times-tables-facts/';
+  if (navigator.clipboard) navigator.clipboard.writeText(t); }});
+start();
+</script>
+"""
+    return page("en", f"Hardest Times Table Facts: 6\u00d77, 6\u00d78, 7\u00d78 Drill | {BRAND}",
+                "The 6 hardest multiplication facts (6\u00d77, 6\u00d78, 6\u00d79, 7\u00d77, 7\u00d78, 8\u00d78), a sure route to each, and a free mixed drill of just those facts.",
+                "hardest-times-tables-facts/", body, faq_ld(faqs), en_only=True)
+
+
 # ------------------------------------------------------------ root chooser
 def root_page():
     cards = ""
@@ -635,7 +788,7 @@ def root_page():
   <p class="fine">Free forever: no sign-up, no downloads, no paywall.</p>
   </div>
 </section>
-<section class="wrap" style="padding:8px 20px 28px"><h2>New guide</h2><p><a href="/en/learn-times-tables-in-order/"><strong>Learn times tables in this order</strong></a> — the parent roadmap: order, tricks, 5-minute daily plan.</p></section>
+<section class="wrap" style="padding:8px 20px 28px"><h2>Parent guides</h2><p><a href="/en/learn-times-tables-in-order/"><strong>Learn times tables in this order</strong></a> — the parent roadmap: order, tricks, 5-minute daily plan.</p><p><a href="/en/hardest-times-tables-facts/"><strong>The 6 hardest times table facts</strong></a> — sure routes plus a mixed drill of just 6×7, 6×8, 7×8 and friends.</p></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -661,6 +814,8 @@ def build():
         PAGES[f"{lang}/chart/index.html"] = chart_page(lang)
         PAGES[f"{lang}/about/index.html"] = about_page(lang)
         PAGES[f"{lang}/privacy/index.html"] = privacy_page(lang)
+    PAGES["en/learn-times-tables-in-order/index.html"] = learn_order_page()
+    PAGES["en/hardest-times-tables-facts/index.html"] = hardest_facts_page()
     PAGES["404.html"] = head("en", "Page not found | Times Tables World",
                              "That page does not exist.", "", noindex=True).replace(
         f'<link rel="canonical" href="{BASE}/en/">', "") + """
@@ -698,7 +853,8 @@ def build():
         for m in LANGS:
             pr = "1.0" if route == "" else ("0.9" if route.startswith("table/") else "0.7")
             sm.append(url_block(f"{BASE}/{m}/{route}", route, pr))
-    sm.append(f'  <url><loc>{BASE}/en/learn-times-tables-in-order/</loc><lastmod>2026-12-12</lastmod></url>')
+    sm.append(f'  <url><loc>{BASE}/en/learn-times-tables-in-order/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>')
+    sm.append(f'  <url><loc>{BASE}/en/hardest-times-tables-facts/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>')
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as fh:
         fh.write("\n".join(sm))
@@ -706,7 +862,7 @@ def build():
         fh.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     with open(os.path.join(ROOT, INDEXNOW_KEY + ".txt"), "w") as fh:
         fh.write(INDEXNOW_KEY)
-    n_urls = 2 + len(ROUTES) * len(LANGS)
+    n_urls = 3 + len(ROUTES) * len(LANGS)
     print(f"Built {len(PAGES)} pages, {n_urls} sitemap URLs, {len(LANGS)} languages, tables 1-20.")
 
 
