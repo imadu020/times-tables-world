@@ -847,14 +847,14 @@ def build():
             f'<xhtml:link rel="alternate" hreflang="{STR[m]["html_lang"]}" href="{BASE}/{m}/{route}"/>'
             for m in LANGS)
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/en/{route}"/>'
-        return f"<url><loc>{loc}</loc>{alts}<priority>{pr}</priority></url>"
-    sm.append(f'<url><loc>{BASE}/</loc><priority>0.8</priority></url>')
+        return f"<url><loc>{loc}</loc>{alts}<lastmod>2026-12-22</lastmod><priority>{pr}</priority></url>"
+    sm.append(f'<url><loc>{BASE}/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>')
     for route in ROUTES:
         for m in LANGS:
             pr = "1.0" if route == "" else ("0.9" if route.startswith("table/") else "0.7")
             sm.append(url_block(f"{BASE}/{m}/{route}", route, pr))
-    sm.append(f'  <url><loc>{BASE}/en/learn-times-tables-in-order/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>')
-    sm.append(f'  <url><loc>{BASE}/en/hardest-times-tables-facts/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>')
+    sm.append(f'  <url><loc>{BASE}/en/learn-times-tables-in-order/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>')
+    sm.append(f'  <url><loc>{BASE}/en/hardest-times-tables-facts/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>')
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as fh:
         fh.write("\n".join(sm))
